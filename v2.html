@@ -469,9 +469,13 @@
   </style>
 
   <style id="v2-agenda-band">
-    .section--agenda .agenda-band{ overflow:hidden; border-top:1px solid var(--v2-line); border-bottom:1px solid var(--v2-line); padding:2.2rem 0; margin:.5rem 0 2rem; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
-    .section--agenda .agenda-band__track{ display:inline-flex; gap:1.2rem; white-space:nowrap; animation:agendaScroll 80s linear infinite; }
-    .section--agenda .agenda-band:hover .agenda-band__track{ animation-play-state:paused; }
+    .section--agenda .agenda-band{ overflow-x:auto; overflow-y:hidden; border-top:1px solid var(--v2-line); border-bottom:1px solid var(--v2-line); padding:2.2rem 0 1.4rem; margin:.5rem 0 2rem; cursor:grab; scrollbar-width:thin; scrollbar-color:var(--grad-c) transparent; }
+    .section--agenda .agenda-band.dragging{ cursor:grabbing; }
+    .section--agenda .agenda-band.dragging *{ user-select:none; }
+    .section--agenda .agenda-band::-webkit-scrollbar{ height:9px; }
+    .section--agenda .agenda-band::-webkit-scrollbar-track{ background:var(--v2-line); border-radius:100px; }
+    .section--agenda .agenda-band::-webkit-scrollbar-thumb{ background:var(--grad-c); border-radius:100px; }
+    .section--agenda .agenda-band__track{ display:inline-flex; gap:1.2rem; white-space:nowrap; width:max-content; }
     .section--agenda .agenda-ev{ flex:0 0 auto; display:inline-flex; flex-direction:column; gap:.55rem; width:300px; padding:1.5rem 1.7rem; border:1px solid var(--v2-line); border-radius:20px; background:#fff; white-space:normal; }
     .section--agenda .agenda-ev__date{ display:flex; align-items:baseline; gap:.45rem; font-weight:700; font-size:1.75rem; letter-spacing:-.02em; color:var(--v2-ink); line-height:1; }
     .section--agenda .agenda-ev__date em{ font-style:normal; font-size:.82rem; font-weight:700; letter-spacing:.1em; color:var(--grad-c); }
@@ -1600,6 +1604,35 @@
         a.addEventListener('focus', function(){ moveTo(a); });
       });
       links.addEventListener('mouseleave', hide);
+    })();
+  </script>
+  <script>
+    /* Agenda: auto-desplazamiento + barra/arrastre manual (se pausa al interactuar) */
+    (function(){
+      var band=document.querySelector('.section--agenda .agenda-band');
+      var track=band && band.querySelector('.agenda-band__track');
+      if(!band||!track) return;
+      var paused=false, rt=null;
+      function pause(){ paused=true; if(rt){clearTimeout(rt);rt=null;} }
+      function resumeSoon(){ if(rt)clearTimeout(rt); rt=setTimeout(function(){paused=false;},1500); }
+      function tick(){
+        if(!paused && !document.hidden){
+          band.scrollLeft += 1;
+          var half=track.scrollWidth/2;
+          if(band.scrollLeft >= half) band.scrollLeft -= half;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      band.addEventListener('mouseenter',pause);
+      band.addEventListener('mouseleave',resumeSoon);
+      band.addEventListener('wheel',function(){pause();resumeSoon();},{passive:true});
+      band.addEventListener('touchstart',pause,{passive:true});
+      band.addEventListener('touchend',resumeSoon,{passive:true});
+      var down=false,x0=0,s0=0;
+      band.addEventListener('pointerdown',function(e){down=true;x0=e.clientX;s0=band.scrollLeft;band.classList.add('dragging');pause();});
+      window.addEventListener('pointermove',function(e){ if(!down)return; band.scrollLeft = s0-(e.clientX-x0); });
+      window.addEventListener('pointerup',function(){ if(!down)return; down=false; band.classList.remove('dragging'); resumeSoon(); });
     })();
   </script>
 </body>
