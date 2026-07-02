@@ -487,6 +487,22 @@
     .section--agenda .agenda__hint a{ display:inline-flex !important; align-items:center; gap:.6rem; padding:.9rem 1.8rem; border:1px solid var(--v2-line); border-radius:100px; color:var(--v2-ink) !important; font-weight:600; transition:background .3s,color .3s,border-color .3s,transform .3s; }
     .section--agenda .agenda__hint a:hover{ background:var(--v2-ink); color:#fff !important; border-color:var(--v2-ink); transform:translateY(-2px); }
   </style>
+
+  <style id="v2-locales">
+    .section--schedule .locales{ max-width:1120px; margin:clamp(4.5rem,8vw,7rem) auto 0; text-align:left; }
+    .section--schedule .locales__title{ font-family:var(--sans) !important; font-weight:700; letter-spacing:-.02em; font-size:clamp(1.7rem,3.4vw,2.4rem); color:var(--v2-ink); margin:0 0 1.2rem; text-align:left; }
+    .section--schedule .locales__statement{ font-weight:600; font-size:clamp(1.5rem,3.3vw,2.4rem); line-height:1.2; letter-spacing:-.02em; color:var(--v2-ink); max-width:28ch; margin:0 0 2.4rem; }
+    .section--schedule .locales__intro{ columns:2; column-gap:3.2rem; margin-bottom:2.8rem; }
+    .section--schedule .locales__intro p{ color:var(--v2-muted); margin:0 0 1.1rem; break-inside:avoid; line-height:1.62; }
+    .section--schedule .locales__intro strong{ color:var(--v2-ink); font-weight:600; }
+    @media(max-width:760px){ .section--schedule .locales__intro{ columns:1; } }
+    .section--schedule .locales__milestone{ margin-top:2.8rem; border:1px solid var(--v2-line); border-left:4px solid var(--grad-c); border-radius:20px; background:#fff; padding:clamp(1.6rem,3vw,2.4rem); }
+    .section--schedule .locales__tag{ display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--grad-c); margin-bottom:1rem; }
+    .section--schedule .locales__milestone-text{ columns:2; column-gap:3.2rem; }
+    .section--schedule .locales__milestone-text p{ color:var(--v2-muted); margin:0 0 1.1rem; break-inside:avoid; line-height:1.62; }
+    .section--schedule .locales__milestone-text p:last-child{ margin-bottom:0; }
+    @media(max-width:760px){ .section--schedule .locales__milestone-text{ columns:1; } }
+  </style>
 </head>
 <body>
 
@@ -731,6 +747,12 @@
       <!-- Locales -->
       <div class="locales reveal">
         <h3 class="locales__title">Locales de la Iglesia</h3>
+        <p class="locales__statement">Los locales, también conocidos como <span class="grad-text">anexos</span>, son pequeños templos ubicados en sectores rurales o en lugares más distantes de nuestra iglesia en Pichi Pelluco.</p>
+        <div class="locales__intro">
+          <p>Su propósito principal es llevar el mensaje del Evangelio a personas y familias que no siempre se encuentran dentro de la vida cotidiana de la población, acercando la Palabra del Señor a nuevos hogares y comunidades.</p>
+          <p>Actualmente, nuestra iglesia cuenta con los locales de Piedra Azul, Río Chico y Valle el Cardonal, espacios donde hermanos y hermanas se reúnen para adorar al Señor, compartir su Palabra y fortalecer la fe en comunidad. Cada uno de estos lugares representa una <strong>extensión viva de la obra</strong>, sostenida con amor, esfuerzo y compromiso.</p>
+          <p>A lo largo de los años, nuestro pastor Mario, junto a los encargados de cada local y la congregación, ha trabajado arduamente en el desarrollo espiritual y material de estos espacios, procurando que cada lugar cuente con mejores condiciones para recibir a quienes buscan acercarse a Dios.</p>
+        </div>
         <div class="locales__grid">
           <a class="locale" href="https://maps.app.goo.gl/oPs1dnFQN2wPgZKV9" target="_blank" rel="noopener">
             <span class="locale__name">Valle el Cardonal</span>
@@ -747,6 +769,14 @@
             <span class="locale__time">Domingo · 11:00 hrs</span>
             <span class="locale__link">Ver en mapa →</span>
           </a>
+        </div>
+        <div class="locales__milestone">
+          <span class="locales__tag">2026 · Un hito</span>
+          <div class="locales__milestone-text">
+            <p>Durante el año 2026, nuestra iglesia vivió una bendición muy especial: el local de Chamiza dio un paso significativo en su desarrollo y <span class="grad-text">fue reconocido como iglesia</span>. Este acontecimiento no representa solamente un cambio organizacional, sino el fruto de años de oración, servicio, perseverancia y trabajo compartido por la congregación de Pichi Pelluco.</p>
+            <p>La actual Iglesia de Chamiza nace como testimonio de que la obra del Señor crece cuando su pueblo trabaja unido, con fe y amor. Hoy cuenta con autonomía pastoral y con un espacio dispuesto para seguir recibiendo a nuevas familias, anunciando el Evangelio y abriendo sus puertas para que más almas conozcan a Jesucristo.</p>
+            <p>Este hito nos llena de gratitud, porque nos recuerda que cada esfuerzo realizado en los locales tiene un propósito mayor: extender la obra de Dios más allá de nuestras paredes, alcanzando nuevos sectores y sembrando la Palabra donde el Señor abre camino.</p>
+          </div>
         </div>
       </div>
     </div>
