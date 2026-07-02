@@ -467,6 +467,22 @@
       .section--schedule .schedule__time{ font-size:1.5rem !important; }
     }
   </style>
+
+  <style id="v2-agenda-band">
+    .section--agenda .agenda-band{ overflow:hidden; border-top:1px solid var(--v2-line); border-bottom:1px solid var(--v2-line); padding:2.2rem 0; margin:.5rem 0 2rem; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+    .section--agenda .agenda-band__track{ display:inline-flex; gap:1.2rem; white-space:nowrap; animation:agendaScroll 80s linear infinite; }
+    .section--agenda .agenda-band:hover .agenda-band__track{ animation-play-state:paused; }
+    .section--agenda .agenda-ev{ flex:0 0 auto; display:inline-flex; flex-direction:column; gap:.55rem; width:300px; padding:1.5rem 1.7rem; border:1px solid var(--v2-line); border-radius:20px; background:#fff; white-space:normal; }
+    .section--agenda .agenda-ev__date{ display:flex; align-items:baseline; gap:.45rem; font-weight:700; font-size:1.75rem; letter-spacing:-.02em; color:var(--v2-ink); line-height:1; }
+    .section--agenda .agenda-ev__date em{ font-style:normal; font-size:.82rem; font-weight:700; letter-spacing:.1em; color:var(--grad-c); }
+    .section--agenda .agenda-ev__title{ font-size:1.02rem; font-weight:500; color:var(--v2-ink); line-height:1.32; min-height:2.6em; }
+    .section--agenda .agenda-ev__time{ font-size:.9rem; color:var(--v2-muted); }
+    @keyframes agendaScroll{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @media(prefers-reduced-motion:reduce){ .section--agenda .agenda-band__track{ animation:none; } .section--agenda .agenda-band{ overflow-x:auto; } }
+    .section--agenda .agenda__hint{ text-align:center; margin-top:2.2rem !important; }
+    .section--agenda .agenda__hint a{ display:inline-flex !important; align-items:center; gap:.6rem; padding:.9rem 1.8rem; border:1px solid var(--v2-line); border-radius:100px; color:var(--v2-ink) !important; font-weight:600; transition:background .3s,color .3s,border-color .3s,transform .3s; }
+    .section--agenda .agenda__hint a:hover{ background:var(--v2-ink); color:#fff !important; border-color:var(--v2-ink); transform:translateY(-2px); }
+  </style>
 </head>
 <body>
 
@@ -761,11 +777,192 @@
       <div class="section__head reveal">
         <span class="kicker">Agéndate</span>
         <h2 class="display">Agenda de actividades</h2>
-        <p class="lead lead--center">Actividades especiales y eventos de la congregación. Se actualiza automáticamente con nuestro calendario.</p>
+        <p class="lead lead--center">Nuestras próximas actividades y eventos de la congregación.</p>
       </div>
       <div class="agenda reveal">
-        <div class="agenda__frame">
-          <iframe src="https://calendar.google.com/calendar/embed?src=bd473b9e98a5dad65c9dbfc7660cb589d1afc3a9ed22591588a7532968f1a790%40group.calendar.google.com&ctz=America%2FSantiago&mode=AGENDA&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&showNav=1&showDate=1&bgcolor=%23FFFFFF&color=%23622367&hl=es" title="Agenda de actividades — IMPCh Pichi Pelluco" loading="lazy"></iframe>
+        <div class="agenda-band">
+          <div class="agenda-band__track">
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">4<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jumep</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>JUL</em></span>
+            <span class="agenda-ev__title">Inicio Campaña Acción de Gracia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">16<em>JUL</em></span>
+            <span class="agenda-ev__title">Coro Instrumental visita Purranque La Palmera</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">18<em>JUL</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Valle el Cardonal</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Dorcas · Nueva Braunau</span>
+            <span class="agenda-ev__time">14:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita El Mirador</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">1<em>AGO</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita 7mo de Línea</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">8<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Voluntarios</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">15<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Coros · Sector 31</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">22<em>AGO</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Piedra Azul</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">23<em>AGO</em></span>
+            <span class="agenda-ev__title">Miembros Probando y en Plena Comunión</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>SEP</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jóvenes · Río Chico</span>
+            <span class="agenda-ev__time">16:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">6<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias por la Patria · Sector 31</span>
+            <span class="agenda-ev__time">11:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">12<em>SEP</em></span>
+            <span class="agenda-ev__title">Cuarta Sesión de Pastores · Pichi Pelluco</span>
+            <span class="agenda-ev__time">14:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>SEP</em></span>
+            <span class="agenda-ev__title">Media Vigilia · Estudio Bíblico</span>
+            <span class="agenda-ev__time">19:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Expo Biblia · Fecha Sector</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Río Chico</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">27<em>SEP</em></span>
+            <span class="agenda-ev__title">Culto Especial · Cierre Mes de la Biblia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">4<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jumep</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>JUL</em></span>
+            <span class="agenda-ev__title">Inicio Campaña Acción de Gracia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">16<em>JUL</em></span>
+            <span class="agenda-ev__title">Coro Instrumental visita Purranque La Palmera</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">18<em>JUL</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Valle el Cardonal</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Dorcas · Nueva Braunau</span>
+            <span class="agenda-ev__time">14:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita El Mirador</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">1<em>AGO</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita 7mo de Línea</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">8<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Voluntarios</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">15<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Coros · Sector 31</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">22<em>AGO</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Piedra Azul</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">23<em>AGO</em></span>
+            <span class="agenda-ev__title">Miembros Probando y en Plena Comunión</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>SEP</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jóvenes · Río Chico</span>
+            <span class="agenda-ev__time">16:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">6<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias por la Patria · Sector 31</span>
+            <span class="agenda-ev__time">11:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">12<em>SEP</em></span>
+            <span class="agenda-ev__title">Cuarta Sesión de Pastores · Pichi Pelluco</span>
+            <span class="agenda-ev__time">14:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>SEP</em></span>
+            <span class="agenda-ev__title">Media Vigilia · Estudio Bíblico</span>
+            <span class="agenda-ev__time">19:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Expo Biblia · Fecha Sector</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Río Chico</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">27<em>SEP</em></span>
+            <span class="agenda-ev__title">Culto Especial · Cierre Mes de la Biblia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          </div>
         </div>
         <p class="agenda__hint">
           <a href="https://calendar.google.com/calendar/u/0?cid=YmQ0NzNiOWU5OGE1ZGFkNjVjOWRiZmM3NjYwY2I1ODlkMWFmYzNhOWVkMjI1OTE1ODhhNzUzMjk2OGYxYTc5MEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Añadir a mi Google Calendar →</a>
