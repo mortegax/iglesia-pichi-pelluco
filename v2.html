@@ -134,7 +134,7 @@
       --serif: 'Space Grotesk', sans-serif;
       --sans: 'Space Grotesk', sans-serif;
     }
-    html{ scroll-behavior:smooth; }
+    html{ scroll-behavior:auto; }   /* el scroll suave al hacer clic lo maneja JS (más elegante) */
     body{ background:var(--v2-bg); color:var(--v2-ink); -webkit-font-smoothing:antialiased; font-family:var(--sans); }
     /* Space Grotesk no trae cursiva real: se usa peso/tracking en vez de itálica para acentos */
     .hero__tagline, .vision__lead, .pastor blockquote, .schedule__time, .history__quote p, .footer__verse, .v2-intro__skip{ font-style:normal !important; }
@@ -1727,12 +1727,39 @@
       }, { passive: true });
       window.addEventListener('resize', spy, { passive: true });
       spy();
-
-      links.forEach(function(a){
-        a.addEventListener('click', function(e){
-          var el = document.getElementById(a.getAttribute('data-sec'));
-          if(el){ e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-        });
+    })();
+  </script>
+  <script>
+    /* Scroll suave y elegante SOLO al hacer clic en un enlace de sección
+       (menú superior y riel lateral). No afecta el scroll manual. */
+    (function(){
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function easeInOutCubic(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+      function smoothTo(targetY){
+        var startY = window.scrollY;
+        var dist = targetY - startY;
+        if(Math.abs(dist) < 4) return;
+        if(reduce){ window.scrollTo(0, targetY); return; }
+        var duration = Math.min(1200, Math.max(650, Math.abs(dist) * 0.45));
+        var start = null;
+        function step(ts){
+          if(start === null) start = ts;
+          var p = Math.min((ts - start) / duration, 1);
+          window.scrollTo(0, startY + dist * easeInOutCubic(p));
+          if(p < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+      }
+      document.addEventListener('click', function(e){
+        var a = e.target.closest('a[href^="#"]');
+        if(!a) return;
+        var href = a.getAttribute('href');
+        if(!href || href === '#') return;
+        var el = document.getElementById(href.slice(1));
+        if(!el) return;
+        e.preventDefault();
+        smoothTo(Math.max(0, el.getBoundingClientRect().top + window.scrollY));
+        if(history.replaceState) history.replaceState(null, '', href);
       });
     })();
   </script>
