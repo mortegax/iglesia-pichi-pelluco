@@ -519,15 +519,30 @@
     /* Botón flotante de WhatsApp con los colores de la página (no verde) */
     .wa-float{ background:linear-gradient(135deg,#7f9dff,#c26bff) !important; box-shadow:0 10px 30px rgba(120,90,220,.5) !important; animation:none !important; }
 
-    /* Móvil: se elimina la hamburguesa; el riel lateral es la navegación */
+    /* Móvil: se elimina la hamburguesa; el riel pasa a ser un dock inferior */
     @media (max-width:900px){
       .nav__toggle{ display:none !important; }
       .nav__links{ display:none !important; }
-      /* Opción 1: franja reservada a la derecha para el riel (el contenido no se solapa) */
-      .rail__label{ display:none !important; }          /* en móvil solo íconos */
-      .container{ padding-right: 3rem; }
-      .hero{ padding-right: 3.4rem !important; }
-      .rail{ right:.35rem; }
+
+      /* Opción 3: dock horizontal flotante abajo (no tapa el contenido) */
+      .rail{
+        right:auto; left:50%; top:auto; bottom:.9rem; transform:translateX(-50%);
+        flex-direction:row; gap:.1rem; align-items:center;
+        background:rgba(10,14,44,.72); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+        border:1px solid rgba(255,255,255,.14); border-radius:100px;
+        padding:.35rem .45rem; max-width:94vw; overflow-x:auto;
+        scrollbar-width:none; box-shadow:0 8px 26px rgba(4,8,32,.4);
+      }
+      .rail::-webkit-scrollbar{ display:none; }
+      .rail__label{ display:none !important; }
+      .rail__icon{ width:30px; height:30px; background:transparent; border:none; backdrop-filter:none; color:rgba(255,255,255,.72); }
+      .rail__icon svg{ width:17px; height:17px; }
+      .rail a.active .rail__icon{ box-shadow:none; }
+
+      /* El botón de WhatsApp sube por encima del dock para que no choquen */
+      .wa-float{ bottom:4.6rem !important; }
+      /* Espacio al final para que el dock no tape el pie de página */
+      .footer{ padding-bottom:5.5rem !important; }
     }
   </style>
 </head>
