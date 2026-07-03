@@ -516,13 +516,8 @@
     }
     @media (prefers-reduced-motion:reduce){ .rail__icon,.rail__label{ transition:none; } }
 
-    /* Botón flotante de Horarios (sobre el de WhatsApp) */
-    .hr-float{ position:fixed; right:1.4rem; bottom:5.9rem; z-index:90; display:inline-flex; align-items:center; gap:.5rem;
-      background:linear-gradient(135deg,#7f9dff,#c26bff); color:#fff; padding:.72rem 1.15rem; border-radius:100px; font-weight:600; font-size:.86rem;
-      box-shadow:0 10px 28px rgba(120,90,220,.5); transition:transform .35s var(--ease); text-decoration:none; }
-    .hr-float:hover{ transform:scale(1.06) translateY(-2px); }
-    .hr-float svg{ width:20px; height:20px; }
-    @media (max-width:560px){ .hr-float{ padding:.7rem .95rem; font-size:.8rem; bottom:5.6rem; } }
+    /* Botón flotante de WhatsApp con los colores de la página (no verde) */
+    .wa-float{ background:linear-gradient(135deg,#7f9dff,#c26bff) !important; box-shadow:0 10px 30px rgba(120,90,220,.5) !important; animation:none !important; }
 
     /* Móvil: se elimina la hamburguesa; el riel lateral es la navegación */
     @media (max-width:900px){
@@ -1533,12 +1528,6 @@
     <a href="#redes" data-sec="redes"><span class="rail__label">Redes</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span></a>
     <a href="#contacto" data-sec="contacto"><span class="rail__label">Contacto</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></a>
   </nav>
-
-  <!-- Botón flotante: horarios de culto -->
-  <a href="#horarios" class="hr-float" aria-label="Ver horarios de culto">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-    <span>Horarios</span>
-  </a>
 
   <a href="https://wa.me/56935744584" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.1 5.8-12.9 12.9-12.9S28.9 8.9 28.9 16 23.1 28.8 16 28.8zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.8.2.2 2.6 4 6.3 5.5.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
