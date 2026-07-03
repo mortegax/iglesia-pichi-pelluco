@@ -207,6 +207,11 @@
 
     /* ---- HERO: fondo oscuro original, contenido centrado (sin indicador de scroll) ---- */
     .hero{ padding: 6rem 1.5rem 3.5rem !important; }
+    @media (max-width: 640px){
+      .hero{ padding: 5rem 1.25rem 5rem !important; }
+      .section--welcome{ padding-top: clamp(2rem,7vw,3rem) !important; }
+      .section--vision{ padding-bottom: clamp(3.5rem,10vw,5rem) !important; }
+    }
 
     /* ---- Fondos: todo claro, ritmo suave blanco / gris Apple ---- */
     .section--welcome{ background:var(--v2-bg) !important; }
@@ -491,7 +496,8 @@
     .section--locales .locales2 p{ color:var(--v2-muted); line-height:1.7; margin:0 0 1.3rem; }
     .section--locales .locales2 p:last-child{ margin-bottom:0; }
     .section--locales .locales2 strong{ color:var(--v2-ink); font-weight:600; }
-    .section--locales .locales2__statement{ max-width:960px; margin:clamp(3rem,6vw,5rem) auto; text-align:center; font-weight:600; font-size:clamp(1.7rem,4vw,3rem); line-height:1.2; letter-spacing:-.02em; color:var(--v2-ink); }
+    .section--locales .locales2__statement{ max-width:960px; margin:clamp(1.25rem,3vw,2rem) auto clamp(2.75rem,6vw,4rem); text-align:center; font-weight:600; font-size:clamp(1.7rem,4vw,3rem); line-height:1.2; letter-spacing:-.02em; color:var(--v2-ink); }
+    .section--locales .locales2__close{ margin-top:clamp(1.75rem,4vw,2.5rem); font-weight:500; color:var(--v2-ink); }
     .section--locales .locales__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; max-width:960px; margin:0 auto; }
     @media(max-width:760px){ .section--locales .locales__grid{ grid-template-columns:1fr; } }
   </style>
@@ -775,14 +781,15 @@
         <span class="kicker">Nuestra obra</span>
         <h2 class="display">Locales de la Iglesia</h2>
       </div>
+      <p class="locales2__statement reveal">Cada esfuerzo tiene un propósito mayor: <span class="grad-text">extender la obra de Dios más allá de nuestras paredes</span>.</p>
       <div class="locales2 reveal">
         <p class="locales2__lead">Los locales, también conocidos como <strong>anexos</strong>, son pequeños templos ubicados en sectores rurales o en lugares más distantes de nuestra iglesia en Pichi Pelluco. Su propósito principal es llevar el mensaje del Evangelio a personas y familias que no siempre se encuentran dentro de la vida cotidiana de la población, acercando la Palabra del Señor a nuevos hogares y comunidades.</p>
         <p>Actualmente, nuestra iglesia cuenta con los locales de Piedra Azul, Río Chico y Valle el Cardonal, espacios donde hermanos y hermanas se reúnen para adorar al Señor, compartir su Palabra y fortalecer la fe en comunidad. Cada uno de estos lugares representa una extensión viva de la obra, sostenida con amor, esfuerzo y compromiso.</p>
         <p>A lo largo de los años, nuestro pastor Mario, junto a los encargados de cada local y la congregación, ha trabajado arduamente en el desarrollo espiritual y material de estos espacios, procurando que cada lugar cuente con mejores condiciones para recibir a quienes buscan acercarse a Dios.</p>
         <p>Durante el año 2026, nuestra iglesia vivió una bendición muy especial: el local de <strong>Chamiza</strong> dio un paso significativo en su desarrollo y fue reconocido como iglesia. Este acontecimiento no representa solamente un cambio organizacional, sino el fruto de años de oración, servicio, perseverancia y trabajo compartido por la congregación de Pichi Pelluco.</p>
         <p>La actual Iglesia de Chamiza nace como testimonio de que la obra del Señor crece cuando su pueblo trabaja unido, con fe y amor. Hoy cuenta con autonomía pastoral y con un espacio dispuesto para seguir recibiendo a nuevas familias, anunciando el Evangelio y abriendo sus puertas para que más almas conozcan a Jesucristo.</p>
+        <p class="locales2__close">Este hito nos llena de gratitud: nos recuerda que la obra crece cuando alcanzamos nuevos sectores y sembramos la Palabra donde el Señor abre camino.</p>
       </div>
-      <p class="locales2__statement">Este hito nos llena de gratitud: cada esfuerzo tiene un propósito mayor — <span class="grad-text">extender la obra de Dios más allá de nuestras paredes</span>, alcanzando nuevos sectores y sembrando la Palabra donde el Señor abre camino.</p>
       <div class="locales__grid reveal">
         <a class="locale" href="https://maps.app.goo.gl/oPs1dnFQN2wPgZKV9" target="_blank" rel="noopener">
           <span class="locale__name">Valle el Cardonal</span>
