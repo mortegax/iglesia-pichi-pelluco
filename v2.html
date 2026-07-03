@@ -495,6 +495,41 @@
     .section--locales .locales__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; max-width:960px; margin:0 auto; }
     @media(max-width:760px){ .section--locales .locales__grid{ grid-template-columns:1fr; } }
   </style>
+
+  <!-- Riel lateral de secciones (scroll-spy) + botón flotante de Horarios -->
+  <style id="v2-rail">
+    .rail{ position:fixed; right:.55rem; top:50%; transform:translateY(-50%); z-index:85; display:flex; flex-direction:column; gap:.5rem; align-items:flex-end; }
+    .rail a{ display:flex; align-items:center; gap:.5rem; justify-content:flex-end; text-decoration:none; }
+    .rail__label{ font-size:.72rem; font-weight:600; color:#fff; background:rgba(16,18,42,.55); backdrop-filter:blur(8px); padding:.28rem .7rem; border-radius:100px; white-space:nowrap; opacity:0; transform:translateX(8px); transition:opacity .3s var(--ease), transform .3s var(--ease); pointer-events:none; }
+    .rail__icon{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; flex:none;
+      background:rgba(16,18,42,.34); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.16);
+      color:rgba(255,255,255,.85); transition:background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease), border-color .35s; }
+    .rail__icon svg{ width:19px; height:19px; }
+    .rail a:hover .rail__icon{ transform:scale(1.08); }
+    .rail a:hover .rail__label{ opacity:1; transform:translateX(0); }
+    .rail a.active .rail__icon{ background:linear-gradient(135deg,#7f9dff,#c26bff); border-color:transparent; color:#fff; box-shadow:0 6px 18px rgba(120,90,220,.45); }
+    .rail a.active .rail__label{ opacity:1; transform:translateX(0); }
+    @media (max-width:900px){
+      .rail{ right:.4rem; gap:.42rem; }
+      .rail__icon{ width:33px; height:33px; }
+      .rail__icon svg{ width:17px; height:17px; }
+    }
+    @media (prefers-reduced-motion:reduce){ .rail__icon,.rail__label{ transition:none; } }
+
+    /* Botón flotante de Horarios (sobre el de WhatsApp) */
+    .hr-float{ position:fixed; right:1.4rem; bottom:5.9rem; z-index:90; display:inline-flex; align-items:center; gap:.5rem;
+      background:linear-gradient(135deg,#7f9dff,#c26bff); color:#fff; padding:.72rem 1.15rem; border-radius:100px; font-weight:600; font-size:.86rem;
+      box-shadow:0 10px 28px rgba(120,90,220,.5); transition:transform .35s var(--ease); text-decoration:none; }
+    .hr-float:hover{ transform:scale(1.06) translateY(-2px); }
+    .hr-float svg{ width:20px; height:20px; }
+    @media (max-width:560px){ .hr-float{ padding:.7rem .95rem; font-size:.8rem; bottom:5.6rem; } }
+
+    /* Móvil: se elimina la hamburguesa; el riel lateral es la navegación */
+    @media (max-width:900px){
+      .nav__toggle{ display:none !important; }
+      .nav__links{ display:none !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1485,6 +1520,26 @@
     </div>
   </footer>
 
+  <!-- Riel lateral de secciones -->
+  <nav class="rail" id="rail" aria-label="Secciones de la página">
+    <a href="#inicio" data-sec="inicio"><span class="rail__label">Inicio</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/></svg></span></a>
+    <a href="#pastores" data-sec="pastores"><span class="rail__label">Pastores</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17.5" cy="9" r="2.2"/><path d="M16 14.2c2.6.2 4.5 1.8 4.5 4.8"/></svg></span></a>
+    <a href="#historia" data-sec="historia"><span class="rail__label">Historia</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M8 9h7M8 13h7"/></svg></span></a>
+    <a href="#vision" data-sec="vision"><span class="rail__label">Visión</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></span></a>
+    <a href="#fe" data-sec="fe"><span class="rail__label">Fe</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.5C1.6 8.6 3.3 5.5 6.5 5.5c2 0 3.2 1.1 4 2 .8-.9 2-2 4-2 3.2 0 4.9 3.1 3.5 6C19 15.6 12 20 12 20z"/></svg></span></a>
+    <a href="#horarios" data-sec="horarios"><span class="rail__label">Horarios</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span></a>
+    <a href="#calendario" data-sec="calendario"><span class="rail__label">Calendario</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg></span></a>
+    <a href="#galeria" data-sec="galeria"><span class="rail__label">Galería</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l4-4 3.5 3.5L16 13l3 3"/></svg></span></a>
+    <a href="#redes" data-sec="redes"><span class="rail__label">Redes</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span></a>
+    <a href="#contacto" data-sec="contacto"><span class="rail__label">Contacto</span><span class="rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span></a>
+  </nav>
+
+  <!-- Botón flotante: horarios de culto -->
+  <a href="#horarios" class="hr-float" aria-label="Ver horarios de culto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+    <span>Horarios</span>
+  </a>
+
   <a href="https://wa.me/56935744584" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.1 5.8-12.9 12.9-12.9S28.9 8.9 28.9 16 23.1 28.8 16 28.8zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.8.2.2 2.6 4 6.3 5.5.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
   </a>
@@ -1656,6 +1711,40 @@
       band.addEventListener('pointerdown',function(e){down=true;x0=e.clientX;s0=band.scrollLeft;band.classList.add('dragging');pause();});
       window.addEventListener('pointermove',function(e){ if(!down)return; band.scrollLeft = s0-(e.clientX-x0); });
       window.addEventListener('pointerup',function(){ if(!down)return; down=false; band.classList.remove('dragging'); resumeSoon(); });
+    })();
+  </script>
+  <script>
+    /* Riel lateral: resalta la sección actual según el scroll (scroll-spy) */
+    (function(){
+      var rail = document.getElementById('rail');
+      if(!rail) return;
+      var links = Array.prototype.slice.call(rail.querySelectorAll('a'));
+      var items = links.map(function(a){
+        return { a: a, el: document.getElementById(a.getAttribute('data-sec')) };
+      }).filter(function(x){ return x.el; });
+      if(!items.length) return;
+
+      var ticking = false;
+      function spy(){
+        ticking = false;
+        var mark = window.scrollY + window.innerHeight * 0.35;
+        var current = items[0];
+        items.forEach(function(it){ if(it.el.offsetTop <= mark) current = it; });
+        links.forEach(function(a){ a.classList.remove('active'); });
+        current.a.classList.add('active');
+      }
+      window.addEventListener('scroll', function(){
+        if(!ticking){ ticking = true; window.requestAnimationFrame(spy); }
+      }, { passive: true });
+      window.addEventListener('resize', spy, { passive: true });
+      spy();
+
+      links.forEach(function(a){
+        a.addEventListener('click', function(e){
+          var el = document.getElementById(a.getAttribute('data-sec'));
+          if(el){ e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+      });
     })();
   </script>
 </body>
