@@ -210,9 +210,9 @@
 
     /* ---- HERO: fondo oscuro original, contenido centrado (sin indicador de scroll) ---- */
     .hero{ padding: 6rem 1.5rem 3.5rem !important; }
-    .hero__photo{ background-position: 58% 50% !important; }
-    /* PC: zoom + desplazamiento para centrar el púlpito (móvil queda con background-position) */
-    @media (min-width: 820px){ .hero__photo{ transform: scale(1.3) translateX(-8%) !important; } }
+    .hero__photo{ background-position: 50% 44% !important; }
+    /* PC: leve zoom para llenar; foto centrada (móvil recorta a los lados manteniendo el púlpito) */
+    @media (min-width: 820px){ .hero__photo{ transform: scale(1.12) !important; } }
     @media (max-width: 640px){
       .hero{ padding: 5rem 1.25rem 5rem !important; }
       .section--welcome{ padding-top: clamp(2rem,7vw,3rem) !important; }
