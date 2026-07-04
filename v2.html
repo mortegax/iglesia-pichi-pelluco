@@ -245,10 +245,18 @@
     .section--vision .vision__lead strong{ background:linear-gradient(120deg,#a9b8ff,#e4a9ff); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:600; }
     .section--vision .vision__body{ color:rgba(255,255,255,.82) !important; margin-top:1.1rem; }
     .section--vision .vision__consigna{ margin-top:1.8rem; font-size:clamp(1.3rem,2.3vw,1.7rem); font-weight:500; color:#fff; line-height:1.3; }
+    .section--vision .vision__kicker{ display:block; font-size:clamp(1rem,1.7vw,1.35rem); font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:.75rem; background:linear-gradient(120deg,#8fa6ff,#d79bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
     .section--vision .vision__figure{ position:relative; margin:0; }
-    .section--vision .vision__frame{ display:block; border-radius:22px; padding:3px; background:linear-gradient(140deg,#7f9dff,#c26bff); box-shadow:0 34px 80px rgba(80,50,160,.45); }
-    .section--vision .vision__frame img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center; border-radius:19px; }
-    .section--vision .vision__iso{ position:absolute; top:16px; right:16px; width:46px; height:auto; aspect-ratio:auto; opacity:.6; z-index:2; }
+    .section--vision .vision__slider{ position:relative; max-width:420px; margin:0 auto; }
+    .section--vision .vision__gallery{ display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; border-radius:20px; }
+    .section--vision .vision__gallery::-webkit-scrollbar{ display:none; }
+    .section--vision .vision__gallery figure{ margin:0; flex:0 0 100%; width:100%; aspect-ratio:4/5; border-radius:20px; background-size:cover; background-position:center; box-shadow:0 30px 70px rgba(0,0,0,.55); scroll-snap-align:center; }
+    .section--vision .vision__arrow{ position:absolute; top:50%; transform:translateY(-50%); z-index:5; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(14,9,26,.75); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,.45); transition:background .25s,border-color .25s,transform .25s,opacity .25s; }
+    .section--vision .vision__arrow:hover{ background:linear-gradient(135deg,#7f9dff,#c26bff); border-color:transparent; transform:translateY(-50%) scale(1.06); }
+    .section--vision .vision__arrow svg{ width:20px; height:20px; }
+    .section--vision .vision__arrow--prev{ left:-6px; }
+    .section--vision .vision__arrow--next{ right:-6px; }
+    .section--vision .vision__arrow[disabled]{ opacity:.28; pointer-events:none; }
 
     /* ---- FE claro ---- */
     .section--faith{ background:var(--v2-soft) !important; color:var(--v2-ink) !important; }
@@ -449,13 +457,10 @@
     .section--thanks .display{ color:#fff !important; }
     .section--thanks .thanks__grid{ display:block !important; max-width:860px; }
     .section--thanks .thanks__media{ display:none !important; }
-    .section--thanks .thanks__gallery{ display:flex; gap:.9rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:0 0 .8rem; margin:0 0 .4rem; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.4) transparent; }
-    .section--thanks .thanks__gallery figure{ margin:0; flex:0 0 auto; width:min(360px,82vw); aspect-ratio:3/2; border-radius:14px; background-size:cover; background-position:center; box-shadow:0 16px 36px rgba(0,0,0,.5); scroll-snap-align:center; transition:transform .4s; }
-    .section--thanks .thanks__gallery figure:hover{ transform:translateY(-4px) scale(1.01); }
-    .section--thanks .thanks__gallery::-webkit-scrollbar{ height:6px; }
-    .section--thanks .thanks__gallery::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.35); border-radius:6px; }
-    .section--thanks .thanks__gallery::-webkit-scrollbar-track{ background:rgba(255,255,255,.08); border-radius:6px; }
-    .section--thanks .thanks__slider{ position:relative; }
+    .section--thanks .thanks__gallery{ display:flex; gap:1.1rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:0; margin:0 0 .9rem; scrollbar-width:none; }
+    .section--thanks .thanks__gallery::-webkit-scrollbar{ display:none; }
+    .section--thanks .thanks__gallery figure{ margin:0; flex:0 0 100%; width:100%; aspect-ratio:3/2; border-radius:16px; background-size:cover; background-position:center; box-shadow:0 18px 40px rgba(0,0,0,.5); scroll-snap-align:center; }
+    .section--thanks .thanks__slider{ position:relative; max-width:660px; margin:0 auto; }
     .section--thanks .thanks__arrow{ position:absolute; top:calc(50% - .4rem); transform:translateY(-50%); z-index:5; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(14,9,26,.72); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,.45); transition:background .25s, border-color .25s, transform .25s, opacity .25s; }
     .section--thanks .thanks__arrow:hover{ background:linear-gradient(135deg,#7f9dff,#c26bff); border-color:transparent; transform:translateY(-50%) scale(1.06); }
     .section--thanks .thanks__arrow svg{ width:22px; height:22px; }
@@ -703,7 +708,7 @@
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v14</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v15</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
@@ -872,7 +877,7 @@
     <div class="container reveal">
       <div class="vision__layout">
         <div class="vision__text">
-          <span class="kicker kicker--light">Nuestra visión</span>
+          <span class="vision__kicker">Nuestra Visión</span>
           <h2 class="display display--light">Un <span class="grad-text">hospital para el alma</span></h2>
           <p class="vision__lead">
             Somos una iglesia cálida, abierta a toda persona que llegue con un corazón dispuesto para
@@ -890,12 +895,18 @@
             <span class="grad-text">Libertad y Adoración.</span>
           </p>
         </div>
-        <figure class="vision__figure">
-          <span class="vision__frame">
-            <img src="assets/img/fotos/adoracion-hero.jpg" alt="Momento de adoración en la iglesia" loading="lazy" />
-          </span>
-          <img class="vision__iso" src="assets/img/isotipo-white.svg" alt="" aria-hidden="true" />
-        </figure>
+        <div class="vision__figure">
+          <div class="vision__slider js-slider">
+            <button type="button" class="vision__arrow vision__arrow--prev js-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="vision__gallery js-track">
+              <figure style="background-image:url('assets/img/fotos/vision-1.jpg')"></figure>
+              <figure style="background-image:url('assets/img/fotos/vision-2.jpg')"></figure>
+              <figure style="background-image:url('assets/img/fotos/vision-3.jpg')"></figure>
+              <figure style="background-image:url('assets/img/fotos/vision-4.jpg')"></figure>
+            </div>
+            <button type="button" class="vision__arrow vision__arrow--next js-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -943,21 +954,21 @@
       </div>
       <div class="locales__grid">
         <a class="locale" href="https://maps.app.goo.gl/oPs1dnFQN2wPgZKV9" target="_blank" rel="noopener">
-          <span class="locale__photo" style="background-image:url('assets/img/fotos/congregacion.jpg')"><span class="locale__badge">Anexo</span><span class="locale__name">Valle el Cardonal</span></span>
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/locale-valle-cardonal.jpg')"><span class="locale__name">Valle el Cardonal</span></span>
           <span class="locale__body">
             <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 14:00 hrs</span>
             <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
         </a>
         <a class="locale" href="https://maps.app.goo.gl/AnN27YgJneWQMJf26" target="_blank" rel="noopener">
-          <span class="locale__photo" style="background-image:url('assets/img/fotos/interior-amplio.jpg')"><span class="locale__badge">Anexo</span><span class="locale__name">Río Chico</span></span>
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/locale-rio-chico.jpg')"><span class="locale__name">Río Chico</span></span>
           <span class="locale__body">
             <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 13:30 hrs</span>
             <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
         </a>
         <a class="locale" href="https://maps.app.goo.gl/AsJEU52K4tZYRBnM8" target="_blank" rel="noopener">
-          <span class="locale__photo" style="background-image:url('assets/img/fotos/culto-general-1.jpg')"><span class="locale__badge">Anexo</span><span class="locale__name">Piedra Azul</span></span>
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/locale-piedra-azul.jpg')"><span class="locale__name">Piedra Azul</span></span>
           <span class="locale__body">
             <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 11:00 hrs</span>
             <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -975,9 +986,9 @@
         <h2 class="display">Acción de Gracias</h2>
       </div>
       <div class="thanks__grid reveal">
-        <div class="thanks__slider">
-          <button type="button" class="thanks__arrow thanks__arrow--prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <div class="thanks__gallery">
+        <div class="thanks__slider js-slider">
+          <button type="button" class="thanks__arrow thanks__arrow--prev js-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="thanks__gallery js-track">
             <figure style="background-image:url('assets/img/fotos/accion-gracias-1.jpg')"></figure>
             <figure style="background-image:url('assets/img/fotos/accion-gracias-2.jpg')"></figure>
             <figure style="background-image:url('assets/img/fotos/accion-gracias-3.jpg')"></figure>
@@ -986,7 +997,7 @@
             <figure style="background-image:url('assets/img/fotos/accion-gracias-6.jpg')"></figure>
             <figure style="background-image:url('assets/img/fotos/accion-gracias-7.jpg')"></figure>
           </div>
-          <button type="button" class="thanks__arrow thanks__arrow--next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="thanks__arrow thanks__arrow--next js-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
         <p class="thanks__hint" aria-hidden="true">Desliza o usa las flechas <span>→</span></p>
         <div class="thanks__text">
@@ -2012,25 +2023,30 @@
     })();
   </script>
   <script>
-    /* Acción de Gracias: flechas del slider */
+    /* Sliders horizontales (Acción de Gracias, Visión): flechas + estado */
     (function(){
-      var slider = document.querySelector('.thanks__slider');
-      if(!slider) return;
-      var gal = slider.querySelector('.thanks__gallery');
-      var prev = slider.querySelector('.thanks__arrow--prev');
-      var next = slider.querySelector('.thanks__arrow--next');
-      if(!gal || !prev || !next) return;
-      function step(){ var fig = gal.querySelector('figure'); return fig ? fig.getBoundingClientRect().width + 14 : 300; }
-      prev.addEventListener('click', function(){ gal.scrollBy({ left:-step(), behavior:'smooth' }); });
-      next.addEventListener('click', function(){ gal.scrollBy({ left:step(), behavior:'smooth' }); });
-      function upd(){
-        var max = gal.scrollWidth - gal.clientWidth - 2;
-        prev.disabled = gal.scrollLeft <= 2;
-        next.disabled = gal.scrollLeft >= max;
+      function init(root){
+        var track = root.querySelector('.js-track');
+        var prev = root.querySelector('.js-prev');
+        var next = root.querySelector('.js-next');
+        if(!track || !prev || !next) return;
+        function step(){
+          var fig = track.querySelector('figure');
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+          return fig ? fig.getBoundingClientRect().width + gap : track.clientWidth;
+        }
+        prev.addEventListener('click', function(){ track.scrollBy({ left:-step(), behavior:'smooth' }); });
+        next.addEventListener('click', function(){ track.scrollBy({ left:step(), behavior:'smooth' }); });
+        function upd(){
+          var max = track.scrollWidth - track.clientWidth - 2;
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft >= max;
+        }
+        track.addEventListener('scroll', upd, { passive:true });
+        window.addEventListener('resize', upd);
+        upd();
       }
-      gal.addEventListener('scroll', upd, { passive:true });
-      window.addEventListener('resize', upd);
-      upd();
+      document.querySelectorAll('.js-slider').forEach(init);
     })();
   </script>
 </body>
