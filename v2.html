@@ -155,7 +155,7 @@
     .section__head{ max-width:900px; margin-bottom: clamp(2rem,4vw,3.25rem); }
     /* La aparición de secciones usa solo fundido (sin transform): evita que en
        Safari quede una capa mal recortada que "corta" las tarjetas al final de una sección. */
-    .reveal{ transform:none !important; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
     .display{ color:var(--v2-ink) !important; font-weight:700 !important; letter-spacing:-.035em !important;
       font-size:clamp(2.7rem, 7.5vw, 5.6rem) !important; line-height:1.02 !important; }
     .display--light{ color:var(--v2-ink) !important; }
@@ -615,6 +615,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v1</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
