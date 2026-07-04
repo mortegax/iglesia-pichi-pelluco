@@ -231,21 +231,24 @@
     .section--social{ background:var(--v2-bg) !important; }
     .section--contact{ background:var(--v2-soft) !important; }
 
-    /* ---- VISIÓN: el momento cinematográfico (full-bleed foto) ---- */
-    .section--vision{ background:#000 !important; color:#fff !important; overflow:hidden; }
-    .section--vision::after{ content:""; position:absolute; inset:0; z-index:0;
-      background:url("assets/img/fotos/adoracion-hero.jpg") center/cover no-repeat; opacity:.55; }
-    .section--vision::before{ content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35)); }
+    /* ---- VISIÓN: foto contenida al costado + texto con color ---- */
+    .section--vision{ background:#0b0817 !important; color:#fff !important; overflow:hidden; }
+    .section--vision::after{ display:none !important; }
+    .section--vision::before{ content:""; position:absolute; inset:0; z-index:0; background:radial-gradient(115% 90% at 84% 6%, rgba(140,105,245,.30), transparent 55%), radial-gradient(100% 85% at 6% 94%, rgba(90,120,255,.22), transparent 55%); }
     .section--vision .vision__bg{ display:none !important; }
     .section--vision .container{ position:relative; z-index:1; }
+    .section--vision .vision__layout{ display:grid; grid-template-columns:1.02fr .98fr; gap:clamp(2rem,5vw,4.2rem); align-items:center; }
+    @media(max-width:840px){ .section--vision .vision__layout{ grid-template-columns:1fr; gap:2.4rem; } }
     .section--vision .kicker--light{ color:rgba(255,255,255,.75) !important; }
-    .section--vision .display--light{ color:#fff !important; }
-    .section--vision .vision__lead{ color:#fff !important; }
-    .section--vision .vision__body{ color:rgba(255,255,255,.82) !important; }
-    .section--vision .pastor{ border-color:rgba(255,255,255,.2) !important; }
-    .section--vision .pastor blockquote{ color:#fff !important; }
-    .section--vision .pastor__name{ color:#fff !important; }
-    .section--vision .pastor__role{ color:rgba(255,255,255,.7) !important; }
+    .section--vision .display--light{ color:#fff !important; font-size:clamp(2.2rem,5.2vw,3.5rem) !important; line-height:1.06; margin-bottom:1.2rem; }
+    .section--vision .vision__lead{ color:#fff !important; font-size:clamp(1.16rem,1.9vw,1.42rem) !important; line-height:1.55 !important; }
+    .section--vision .vision__lead strong{ background:linear-gradient(120deg,#a9b8ff,#e4a9ff); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:600; }
+    .section--vision .vision__body{ color:rgba(255,255,255,.82) !important; margin-top:1.1rem; }
+    .section--vision .vision__consigna{ margin-top:1.8rem; font-size:clamp(1.3rem,2.3vw,1.7rem); font-weight:500; color:#fff; line-height:1.3; }
+    .section--vision .vision__figure{ position:relative; margin:0; }
+    .section--vision .vision__frame{ display:block; border-radius:22px; padding:3px; background:linear-gradient(140deg,#7f9dff,#c26bff); box-shadow:0 34px 80px rgba(80,50,160,.45); }
+    .section--vision .vision__frame img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center; border-radius:19px; }
+    .section--vision .vision__iso{ position:absolute; top:16px; right:16px; width:46px; height:auto; aspect-ratio:auto; opacity:.6; z-index:2; }
 
     /* ---- FE claro ---- */
     .section--faith{ background:var(--v2-soft) !important; color:var(--v2-ink) !important; }
@@ -345,7 +348,8 @@
     .section--history .kicker{ color:rgba(255,255,255,.72) !important; }
     .section--history .display{ color:#fff !important; }
     .section--history .history__text p{ color:rgba(255,255,255,.86) !important; }
-    .section--history .history__text strong{ color:#fff !important; }
+    .section--history .history__lead{ font-size:clamp(1.18rem,2vw,1.44rem) !important; line-height:1.55 !important; color:#fff !important; }
+    .section--history .history__text strong{ color:#ffcf8a !important; font-weight:600; }
     .section--history .v2-readmore{ color:#fff !important; }
 
     /* ---- Fe: lista editorial con números enormes ---- */
@@ -691,7 +695,7 @@
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v12</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v13</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
@@ -828,15 +832,15 @@
       </div>
       <div class="history__text reveal">
         <span class="kicker">Nuestra historia</span>
-        <h2 class="display">De una carbonera<br />a un templo consagrado</h2>
-        <p>
-          La Iglesia Metodista Pentecostal de Chile Pichi Pelluco nace hace más de 50 años en el
+        <h2 class="display">De una carbonera<br />a un <span class="grad-text">templo consagrado</span></h2>
+        <p class="history__lead">
+          La Iglesia Metodista Pentecostal de Chile Pichi Pelluco nace hace <strong>más de 50 años</strong> en el
           corazón de hermanos que, guiados por la fe y liderados por quien fuera nuestro pastor
           <strong>Orlando Rodríguez</strong>, junto a la pastora <strong>Otilia Ortega</strong>, soñaron con
           tener un lugar donde reunirse para alabar y bendecir el nombre de Dios.
         </p>
         <p>
-          En sus primeros años, la congregación se reunió en una carbonera y en casas particulares.
+          En sus primeros años, la congregación se reunió en una <strong>carbonera</strong> y en casas particulares.
           Eran tiempos sencillos, marcados por la pobreza, el esfuerzo y la profunda convicción de
           que Dios estaba con su pueblo.
         </p>
@@ -858,28 +862,33 @@
   <section class="section section--vision" id="vision">
     <div class="vision__bg" aria-hidden="true"></div>
     <div class="container reveal">
-      <span class="kicker kicker--light">Nuestra visión</span>
-      <h2 class="display display--light">Un hospital para el alma</h2>
-      <div class="vision__grid">
-        <p class="vision__lead">
-          Somos una iglesia cálida, abierta a toda persona que llegue con un corazón dispuesto para
-          buscar, alabar y adorar a Dios. Creemos que la iglesia debe ser un lugar de refugio,
-          restauración y esperanza; un hospital para el alma en medio del cansancio, las cargas y el
-          ajetreo diario.
-        </p>
-        <p class="vision__body">
-          En Pichi Pelluco, nadie necesita aparentar para acercarse a Dios. Recibimos a cada persona
-          con amor, sin importar su condición, historia o vestimenta, confiando en que el Señor sigue
-          transformando vidas por medio de su presencia, su Palabra y el poder del Espíritu Santo.
-        </p>
+      <div class="vision__layout">
+        <div class="vision__text">
+          <span class="kicker kicker--light">Nuestra visión</span>
+          <h2 class="display display--light">Un <span class="grad-text">hospital para el alma</span></h2>
+          <p class="vision__lead">
+            Somos una iglesia cálida, abierta a toda persona que llegue con un corazón dispuesto para
+            buscar, alabar y adorar a Dios. Creemos que la iglesia debe ser un lugar de
+            <strong>refugio, restauración y esperanza</strong> en medio del cansancio, las cargas y el
+            ajetreo diario.
+          </p>
+          <p class="vision__body">
+            En Pichi Pelluco, nadie necesita aparentar para acercarse a Dios. Recibimos a cada persona
+            con amor, sin importar su condición, historia o vestimenta, confiando en que el Señor sigue
+            transformando vidas por medio de su presencia, su Palabra y el poder del Espíritu Santo.
+          </p>
+          <p class="vision__consigna">
+            Nuestra consigna es simple y profunda:<br />
+            <span class="grad-text">Libertad y Adoración.</span>
+          </p>
+        </div>
+        <figure class="vision__figure">
+          <span class="vision__frame">
+            <img src="assets/img/fotos/adoracion-hero.jpg" alt="Momento de adoración en la iglesia" loading="lazy" />
+          </span>
+          <img class="vision__iso" src="assets/img/isotipo-white.svg" alt="" aria-hidden="true" />
+        </figure>
       </div>
-
-      <figure class="pastor reveal">
-        <blockquote>
-          Nuestra consigna es simple y profunda:<br />
-          <span class="grad-text">Libertad y Adoración.</span>
-        </blockquote>
-      </figure>
     </div>
   </section>
 
