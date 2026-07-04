@@ -455,6 +455,14 @@
     .section--thanks .thanks__gallery::-webkit-scrollbar{ height:6px; }
     .section--thanks .thanks__gallery::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.35); border-radius:6px; }
     .section--thanks .thanks__gallery::-webkit-scrollbar-track{ background:rgba(255,255,255,.08); border-radius:6px; }
+    .section--thanks .thanks__slider{ position:relative; }
+    .section--thanks .thanks__arrow{ position:absolute; top:calc(50% - .4rem); transform:translateY(-50%); z-index:5; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(14,9,26,.72); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,.45); transition:background .25s, border-color .25s, transform .25s, opacity .25s; }
+    .section--thanks .thanks__arrow:hover{ background:linear-gradient(135deg,#7f9dff,#c26bff); border-color:transparent; transform:translateY(-50%) scale(1.06); }
+    .section--thanks .thanks__arrow svg{ width:22px; height:22px; }
+    .section--thanks .thanks__arrow--prev{ left:8px; }
+    .section--thanks .thanks__arrow--next{ right:8px; }
+    .section--thanks .thanks__arrow[disabled]{ opacity:.28; cursor:default; pointer-events:none; }
+    @media(max-width:600px){ .section--thanks .thanks__arrow{ width:40px; height:40px; } .section--thanks .thanks__arrow svg{ width:19px; height:19px; } }
     .section--thanks .thanks__hint{ text-align:center; font-size:.8rem; letter-spacing:.06em; color:rgba(255,255,255,.6) !important; margin:0 0 clamp(1.6rem,3.5vw,2.4rem) !important; }
     .section--thanks .thanks__hint span{ display:inline-block; animation:thanksNudge 1.4s ease-in-out infinite; }
     @keyframes thanksNudge{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(5px); } }
@@ -695,7 +703,7 @@
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v13</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v14</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
@@ -967,16 +975,20 @@
         <h2 class="display">Acción de Gracias</h2>
       </div>
       <div class="thanks__grid reveal">
-        <div class="thanks__gallery">
-          <figure style="background-image:url('assets/img/fotos/accion-gracias-1.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/accion-gracias-2.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/accion-gracias-3.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/accion-gracias-4.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/accion-gracias-5.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/accion-gracias-6.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/accion-gracias-7.jpg')"></figure>
+        <div class="thanks__slider">
+          <button type="button" class="thanks__arrow thanks__arrow--prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="thanks__gallery">
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-1.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-2.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-3.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-4.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-5.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-6.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-7.jpg')"></figure>
+          </div>
+          <button type="button" class="thanks__arrow thanks__arrow--next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
-        <p class="thanks__hint" aria-hidden="true">Desliza para ver más <span>→</span></p>
+        <p class="thanks__hint" aria-hidden="true">Desliza o usa las flechas <span>→</span></p>
         <div class="thanks__text">
           <p class="thanks__lead">La <span class="thanks__hl">Acción de Gracias</span> es una de las actividades más significativas de nuestra iglesia. Cada año, la congregación se une en torno a este tiempo especial, que tiene un <strong>profundo sentido espiritual</strong> y también una dimensión material importante para el sostenimiento de la obra del Señor.</p>
           <p>Durante este periodo se realizan cultos, encuentros, visitas, charlas y distintas actividades que buscan fortalecer la fe, la comunión y el compromiso de los hermanos y hermanas con Dios y con su iglesia. Es un tiempo para recordar con gratitud lo que el Señor ha hecho, renovar nuestras fuerzas espirituales y disponer el corazón para servir con amor.</p>
@@ -1997,6 +2009,28 @@
         smoothTo(Math.max(0, el.getBoundingClientRect().top + window.scrollY));
         if(history.replaceState) history.replaceState(null, '', href);
       });
+    })();
+  </script>
+  <script>
+    /* Acción de Gracias: flechas del slider */
+    (function(){
+      var slider = document.querySelector('.thanks__slider');
+      if(!slider) return;
+      var gal = slider.querySelector('.thanks__gallery');
+      var prev = slider.querySelector('.thanks__arrow--prev');
+      var next = slider.querySelector('.thanks__arrow--next');
+      if(!gal || !prev || !next) return;
+      function step(){ var fig = gal.querySelector('figure'); return fig ? fig.getBoundingClientRect().width + 14 : 300; }
+      prev.addEventListener('click', function(){ gal.scrollBy({ left:-step(), behavior:'smooth' }); });
+      next.addEventListener('click', function(){ gal.scrollBy({ left:step(), behavior:'smooth' }); });
+      function upd(){
+        var max = gal.scrollWidth - gal.clientWidth - 2;
+        prev.disabled = gal.scrollLeft <= 2;
+        next.disabled = gal.scrollLeft >= max;
+      }
+      gal.addEventListener('scroll', upd, { passive:true });
+      window.addEventListener('resize', upd);
+      upd();
     })();
   </script>
 </body>
