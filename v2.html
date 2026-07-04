@@ -281,10 +281,15 @@
     .social__pill-icon{ width:18px; height:18px; flex:none; }
 
     /* ---- Footer claro ---- */
-    .footer{ background:var(--v2-bg) !important; color:var(--v2-muted) !important; border-top:1px solid var(--v2-line); }
-    .footer__verse{ color:var(--v2-ink) !important; }
-    .footer__copy, .footer__affiliation span{ color:var(--v2-muted) !important; }
-    .footer__logo{ filter:none; }
+    .footer{ background:linear-gradient(165deg,#171233 0%,#241a49 52%,#3a2168 100%) !important; color:rgba(255,255,255,.72) !important; border-top:none !important; position:relative; overflow:hidden; }
+    .footer::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#7f9dff,#c26bff); z-index:2; }
+    .footer::after{ content:""; position:absolute; top:-40%; left:50%; transform:translateX(-50%); width:640px; height:640px; max-width:120%; border-radius:50%; background:radial-gradient(circle, rgba(160,120,255,.28), transparent 62%); pointer-events:none; z-index:0; }
+    .footer__inner{ position:relative; z-index:1; }
+    .footer__verse{ color:#fff !important; }
+    .footer__copy{ color:rgba(255,255,255,.5) !important; }
+    .footer__affiliation span{ color:rgba(255,255,255,.58) !important; }
+    .footer__emblem{ opacity:.98; }
+    .footer__logo{ filter:brightness(0) invert(1); }
 
     /* ---- Revelación por capas (Leer más) ---- */
     .v2-more{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s var(--ease); }
@@ -430,11 +435,18 @@
     .section--thanks .container{ position:relative; z-index:1; }
     .section--thanks .kicker{ color:rgba(255,255,255,.72) !important; }
     .section--thanks .display{ color:#fff !important; }
-    .section--thanks .thanks__grid{ display:block !important; max-width:840px; }
+    .section--thanks .thanks__grid{ display:block !important; max-width:860px; }
     .section--thanks .thanks__media{ display:none !important; }
-    .section--thanks .thanks__lead{ color:#fff !important; }
+    .section--thanks .thanks__gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; margin:0 0 clamp(1.8rem,4vw,2.6rem); }
+    .section--thanks .thanks__gallery figure{ margin:0; aspect-ratio:3/4; border-radius:14px; background-size:cover; background-position:center; box-shadow:0 16px 36px rgba(0,0,0,.5); transition:transform .5s; }
+    .section--thanks .thanks__gallery figure:hover{ transform:translateY(-5px) scale(1.02); }
+    .section--thanks .thanks__hl{ background:linear-gradient(115deg,#ffd27a,#ff9ec6 55%,#b79bff); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:700; }
+    .section--thanks .thanks__lead{ color:#fff !important; font-size:clamp(1.35rem,2.8vw,1.95rem) !important; line-height:1.42 !important; font-weight:500 !important; }
+    .section--thanks .thanks__lead strong{ color:#ffe6b0 !important; font-weight:700; }
     .section--thanks .thanks__text p{ color:rgba(255,255,255,.86) !important; }
+    .section--thanks .thanks__text p strong{ color:#fff !important; }
     .section--thanks .v2-readmore{ color:#fff !important; }
+    .section--thanks .thanks__cordero{ text-align:center; max-width:720px; margin:clamp(2.2rem,5vw,3.4rem) auto 0; font-size:clamp(1.5rem,3.4vw,2.4rem); line-height:1.35; font-weight:600; color:#fff; letter-spacing:-.01em; }
 
     /* ---- Ministerios: números editoriales grandes ---- */
     .section--ministries .ministries{ counter-reset:min; }
@@ -512,6 +524,19 @@
     @media(max-width:760px){ .section--locales .locales__grid{ grid-template-columns:1fr; } }
     .section--locales .v2-readmore{ display:flex; justify-content:center; margin:1.6rem auto 0; }
     .section--locales .locales__grid{ margin-top:clamp(2.25rem,5vw,3.25rem); }
+    /* Tarjetas de local con foto + nombre protagonista */
+    .section--locales .locale{ padding:0 !important; gap:0 !important; align-items:stretch !important; background:#fff !important; border:1px solid var(--v2-line) !important; border-radius:20px !important; overflow:hidden; text-decoration:none; box-shadow:0 12px 34px rgba(20,20,45,.07); transition:transform .38s var(--ease,ease), box-shadow .38s; }
+    .section--locales .locale:hover{ transform:translateY(-6px); box-shadow:0 22px 48px rgba(20,20,45,.16); background:#fff !important; }
+    .section--locales .locale__photo{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:210px; padding:1.1rem 1.15rem; background-size:cover; background-position:center; overflow:hidden; }
+    .section--locales .locale__photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,8,26,.82) 0%, rgba(10,8,26,.28) 48%, rgba(10,8,26,.05) 100%); transition:opacity .38s; }
+    .section--locales .locale__badge{ position:relative; z-index:1; align-self:flex-start; font-size:.68rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#fff; background:linear-gradient(135deg,#7f9dff,#c26bff); padding:.3rem .7rem; border-radius:100px; margin-bottom:auto; }
+    .section--locales .locale__name{ position:relative; z-index:1; color:#fff !important; font-size:clamp(1.5rem,2.7vw,1.95rem) !important; font-weight:700; line-height:1.08; letter-spacing:-.015em; text-shadow:0 2px 18px rgba(0,0,0,.4); }
+    .section--locales .locale__body{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.15rem 1.15rem; }
+    .section--locales .locale__time{ display:inline-flex; align-items:center; gap:.4rem; color:var(--v2-muted) !important; font-size:.9rem; margin:0 !important; }
+    .section--locales .locale__time svg{ width:16px; height:16px; flex:none; opacity:.8; }
+    .section--locales .locale__link{ display:inline-flex; align-items:center; gap:.3rem; margin:0 !important; font-weight:600; font-size:.9rem; color:#6b4bd6 !important; transition:gap .3s; }
+    .section--locales .locale__link svg{ width:15px; height:15px; flex:none; transition:transform .3s; }
+    .section--locales .locale:hover .locale__link svg{ transform:translateX(4px); }
   </style>
 
   <!-- Riel lateral de secciones (scroll-spy) + botón flotante de Horarios -->
@@ -625,7 +650,7 @@
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v5</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v6</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
@@ -848,19 +873,25 @@
       </div>
       <div class="locales__grid">
         <a class="locale" href="https://maps.app.goo.gl/oPs1dnFQN2wPgZKV9" target="_blank" rel="noopener">
-          <span class="locale__name">Valle el Cardonal</span>
-          <span class="locale__time">Domingo · 14:00 hrs</span>
-          <span class="locale__link">Ver en mapa →</span>
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/congregacion.jpg')"><span class="locale__badge">Anexo</span><span class="locale__name">Valle el Cardonal</span></span>
+          <span class="locale__body">
+            <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 14:00 hrs</span>
+            <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
         </a>
         <a class="locale" href="https://maps.app.goo.gl/AnN27YgJneWQMJf26" target="_blank" rel="noopener">
-          <span class="locale__name">Río Chico</span>
-          <span class="locale__time">Domingo · 13:30 hrs</span>
-          <span class="locale__link">Ver en mapa →</span>
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/interior-amplio.jpg')"><span class="locale__badge">Anexo</span><span class="locale__name">Río Chico</span></span>
+          <span class="locale__body">
+            <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 13:30 hrs</span>
+            <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
         </a>
         <a class="locale" href="https://maps.app.goo.gl/AsJEU52K4tZYRBnM8" target="_blank" rel="noopener">
-          <span class="locale__name">Piedra Azul</span>
-          <span class="locale__time">Domingo · 11:00 hrs</span>
-          <span class="locale__link">Ver en mapa →</span>
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/culto-general-1.jpg')"><span class="locale__badge">Anexo</span><span class="locale__name">Piedra Azul</span></span>
+          <span class="locale__body">
+            <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 11:00 hrs</span>
+            <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
         </a>
       </div>
     </div>
@@ -874,18 +905,20 @@
         <h2 class="display">Acción de Gracias</h2>
       </div>
       <div class="thanks__grid reveal">
-        <figure class="thanks__media">
-          <img src="assets/img/fotos/accion-gracias-cordero.jpg" alt="Ofrenda del cordero en la Acción de Gracias" loading="lazy" />
-          <figcaption>La última ofrenda: el cordero, símbolo del sacrificio de Cristo.</figcaption>
-        </figure>
+        <div class="thanks__gallery">
+          <figure style="background-image:url('assets/img/fotos/culto-general-1.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/comunion-servicio-1.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/danza-adoracion.jpg')"></figure>
+        </div>
         <div class="thanks__text">
-          <p class="thanks__lead">La Acción de Gracias es una de las actividades más significativas de nuestra iglesia. Cada año, la congregación se une en torno a este tiempo especial, que tiene un profundo sentido espiritual y también una dimensión material importante para el sostenimiento de la obra del Señor.</p>
+          <p class="thanks__lead">La <span class="thanks__hl">Acción de Gracias</span> es una de las actividades más significativas de nuestra iglesia. Cada año, la congregación se une en torno a este tiempo especial, que tiene un <strong>profundo sentido espiritual</strong> y también una dimensión material importante para el sostenimiento de la obra del Señor.</p>
           <p>Durante este periodo se realizan cultos, encuentros, visitas, charlas y distintas actividades que buscan fortalecer la fe, la comunión y el compromiso de los hermanos y hermanas con Dios y con su iglesia. Es un tiempo para recordar con gratitud lo que el Señor ha hecho, renovar nuestras fuerzas espirituales y disponer el corazón para servir con amor.</p>
           <p>La Acción de Gracias también se caracteriza por el esfuerzo y trabajo de toda la congregación. Con dedicación, organización y alegría, los hermanos colaboran para reunir recursos que permiten sostener, cuidar y proyectar la obra que Dios nos ha encomendado.</p>
           <p>Uno de los momentos más especiales de esta celebración es la puesta en escena inspirada en el pueblo de Israel, donde los hermanos representan con vestimentas y ofrendas simbólicas una expresión de gratitud delante del Señor. Junto a los sobres de ofrenda, se presentan también ofrendas representativas que dan un sentido espiritual y visual a este acto de entrega.</p>
           <p>Cada año, la última ofrenda corresponde al cordero, símbolo que nos recuerda el sacrificio, la entrega y el amor de Jesucristo por la humanidad. De esta manera, la Acción de Gracias no solo mira al esfuerzo de la iglesia, sino principalmente a Cristo, quien es el centro de nuestra fe y la razón de toda gratitud.</p>
         </div>
       </div>
+      <p class="thanks__cordero reveal">La última ofrenda es <span class="thanks__hl">el cordero</span><br>símbolo del sacrificio y el amor de Jesucristo.</p>
     </div>
   </section>
 
