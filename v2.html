@@ -582,6 +582,34 @@
       .container{ padding-right: 1.5rem; }
     }
   </style>
+
+  <!-- Horarios: línea de tiempo semanal con íconos y filas de color -->
+  <style id="v2-schedule-tl">
+    .sched-tl{ position:relative; max-width:540px; margin:0 auto; }
+    .sched-tl::before{ content:""; position:absolute; left:18px; top:16px; bottom:16px; width:2.5px; border-radius:3px;
+      background:linear-gradient(#a855f7,#3b82f6,#14b8a6,#f59e0b); opacity:.5; }
+    .sched-n{ position:relative; padding-left:52px; margin-bottom:12px; }
+    .sched-n:last-child{ margin-bottom:0; }
+    .sched-ic{ position:absolute; left:0; top:9px; width:38px; height:38px; border-radius:50%; display:flex;
+      align-items:center; justify-content:center; color:#fff; z-index:1;
+      box-shadow:0 0 0 4px var(--v2-soft), 0 5px 13px rgba(120,90,220,.22); }
+    .sched-ic svg{ width:19px; height:19px; }
+    .sched-ic--hands svg{ width:15px; height:15px; }
+    .sched-ic--hands svg:last-child{ transform:scaleX(-1); margin-left:-4px; }
+    .sched-card{ border-radius:14px; padding:12px 15px; }
+    .sched-day{ font-size:14px; font-weight:700; margin-bottom:4px; letter-spacing:.01em; }
+    .sched-a{ display:flex; justify-content:space-between; align-items:baseline; font-size:13.5px; padding:3px 0; }
+    .sched-a .nm{ opacity:.92; }
+    .sched-a .tm{ font-weight:700; font-variant-numeric:tabular-nums; margin-left:1rem; white-space:nowrap; }
+    .sched-rest{ font-size:13px; opacity:.72; font-style:italic; }
+    .g-culto{ background:linear-gradient(135deg,#6f7bff,#a855f7); }
+    .g-coro{ background:linear-gradient(135deg,#ec4899,#c026d3); }
+    .g-est{ background:linear-gradient(135deg,#3b82f6,#06b6d4); }
+    .g-juv{ background:linear-gradient(135deg,#f59e0b,#f97316); }
+    .g-dor{ background:linear-gradient(135deg,#14b8a6,#0ea5e9); }
+    .g-rest{ background:linear-gradient(135deg,#b9bcc9,#9498a8); }
+    @media (max-width:560px){ .sched-n{ padding-left:48px; } .sched-a{ font-size:13px; } }
+  </style>
 </head>
 <body>
 
@@ -1041,48 +1069,73 @@
         <p class="lead lead--center">Reuniones de adoración, estudio y comunión durante toda la semana.</p>
       </div>
 
-      <div class="schedule reveal">
-        <div class="schedule__item schedule__item--rest">
-          <span class="schedule__day">Lunes</span>
-          <span class="schedule__rest">Sin reuniones</span>
+      <div class="sched-tl reveal">
+
+        <div class="sched-n">
+          <span class="sched-ic g-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span>
+          <div class="sched-card" style="background:#f2f1f5;color:#7a7b8c;">
+            <div class="sched-day">Lunes</div>
+            <div class="sched-rest">Sin actividad</div>
+          </div>
         </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Martes</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Ensayo de coro</span><span class="schedule__time">20:00</span></li>
-          </ul>
+
+        <div class="sched-n">
+          <span class="sched-ic g-coro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M9 17v-13h10v13"/><path d="M9 8h10"/></svg></span>
+          <div class="sched-card" style="background:#fdeef6;color:#98336a;">
+            <div class="sched-day">Martes</div>
+            <div class="sched-a"><span class="nm">Ensayo de coro</span><span class="tm">20:00</span></div>
+          </div>
         </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Miércoles</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Clase de Dorcas</span><span class="schedule__time">15:00</span></li>
-            <li><span class="schedule__name">Estudio Bíblico</span><span class="schedule__time">20:00</span></li>
-          </ul>
+
+        <div class="sched-n">
+          <span class="sched-ic g-est"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></svg></span>
+          <div class="sched-card" style="background:#eaf1ff;color:#274690;">
+            <div class="sched-day">Miércoles</div>
+            <div class="sched-a"><span class="nm">Clase de Dorcas</span><span class="tm">15:00</span></div>
+            <div class="sched-a"><span class="nm">Estudio Bíblico</span><span class="tm">20:00</span></div>
+          </div>
         </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Jueves</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Culto General</span><span class="schedule__time">19:30</span></li>
-          </ul>
+
+        <div class="sched-n">
+          <span class="sched-ic g-culto sched-ic--hands">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -5 -2.7l-.2 -.3c-.3 -.48 -1.4 -2.39 -3.29 -5.73a1.5 1.5 0 0 1 .54 -2.02a1.87 1.87 0 0 1 2.28 .28l1.44 1.44"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -5 -2.7l-.2 -.3c-.3 -.48 -1.4 -2.39 -3.29 -5.73a1.5 1.5 0 0 1 .54 -2.02a1.87 1.87 0 0 1 2.28 .28l1.44 1.44"/></svg>
+          </span>
+          <div class="sched-card" style="background:#f1eefe;color:#5b2a9e;">
+            <div class="sched-day">Jueves</div>
+            <div class="sched-a"><span class="nm">Culto General</span><span class="tm">19:30</span></div>
+          </div>
         </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Viernes</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Juventud Mixta y Voluntarios</span><span class="schedule__time">20:00</span></li>
-          </ul>
+
+        <div class="sched-n">
+          <span class="sched-ic g-juv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></span>
+          <div class="sched-card" style="background:#fff3e6;color:#9a5312;">
+            <div class="sched-day">Viernes</div>
+            <div class="sched-a"><span class="nm">Juventud Mixta y Voluntarios</span><span class="tm">20:00</span></div>
+          </div>
         </div>
-        <div class="schedule__item schedule__item--rest">
-          <span class="schedule__day">Sábado</span>
-          <span class="schedule__rest">Actividades especiales programadas según calendario</span>
+
+        <div class="sched-n">
+          <span class="sched-ic g-dor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg></span>
+          <div class="sched-card" style="background:#e6f7f2;color:#0f6e56;">
+            <div class="sched-day">Sábado</div>
+            <div class="sched-rest">Actividades especiales según calendario</div>
+          </div>
         </div>
-        <div class="schedule__item schedule__item--feature">
-          <span class="schedule__day">Domingo</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Escuela Dominical</span><span class="schedule__time">10:30</span></li>
-            <li><span class="schedule__name">Ensayo de coro</span><span class="schedule__time">14:30</span></li>
-            <li><span class="schedule__name">Culto General</span><span class="schedule__time">17:00</span></li>
-          </ul>
+
+        <div class="sched-n">
+          <span class="sched-ic g-culto sched-ic--hands">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -5 -2.7l-.2 -.3c-.3 -.48 -1.4 -2.39 -3.29 -5.73a1.5 1.5 0 0 1 .54 -2.02a1.87 1.87 0 0 1 2.28 .28l1.44 1.44"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -5 -2.7l-.2 -.3c-.3 -.48 -1.4 -2.39 -3.29 -5.73a1.5 1.5 0 0 1 .54 -2.02a1.87 1.87 0 0 1 2.28 .28l1.44 1.44"/></svg>
+          </span>
+          <div class="sched-card" style="background:#f1eefe;color:#5b2a9e;">
+            <div class="sched-day">Domingo</div>
+            <div class="sched-a"><span class="nm">Escuela Dominical</span><span class="tm">10:30</span></div>
+            <div class="sched-a"><span class="nm">Ensayo de coro</span><span class="tm">14:30</span></div>
+            <div class="sched-a"><span class="nm">Culto General</span><span class="tm">17:00</span></div>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
