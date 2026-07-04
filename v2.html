@@ -150,9 +150,12 @@
     .v2-intro__skip:hover{ background:var(--v2-ink); color:#fff; border-color:var(--v2-ink); }
 
     /* ---- Aire y tipografía protagonista ---- */
-    .section{ padding: clamp(6rem, 12vw, 11rem) 0 !important; }
+    .section{ padding: clamp(3rem, 6vw, 5.25rem) 0 !important; }
     .container{ width:min(1120px, 90vw); }
-    .section__head{ max-width:900px; margin-bottom: clamp(3rem,6vw,5rem); }
+    .section__head{ max-width:900px; margin-bottom: clamp(2rem,4vw,3.25rem); }
+    /* La aparición de secciones usa solo fundido (sin transform): evita que en
+       Safari quede una capa mal recortada que "corta" las tarjetas al final de una sección. */
+    .reveal{ transform:none !important; }
     .display{ color:var(--v2-ink) !important; font-weight:700 !important; letter-spacing:-.035em !important;
       font-size:clamp(2.7rem, 7.5vw, 5.6rem) !important; line-height:1.02 !important; }
     .display--light{ color:var(--v2-ink) !important; }
