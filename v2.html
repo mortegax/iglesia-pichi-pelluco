@@ -528,12 +528,12 @@
     /* Pestaña de menú a MEDIA PANTALLA (borde derecho) + fondo — solo en móvil.
        z-index alto para que nunca quede detrás de la barra ni del contenido. */
     .rail-tab{ display:none; position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:101;
-      flex-direction:column; align-items:center; justify-content:center; gap:4.5px; cursor:pointer;
-      padding:15px 8px; border-radius:14px 0 0 14px;
+      flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer;
+      padding:12px 6px; border-radius:12px 0 0 12px;
       background:rgba(16,18,42,.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
       border:1px solid rgba(255,255,255,.2); border-right:none; box-shadow:-6px 0 20px rgba(0,0,0,.28);
       transition:background .3s; }
-    .rail-tab span{ display:block; width:19px; height:2px; background:#fff; border-radius:2px;
+    .rail-tab span{ display:block; width:16px; height:2px; background:#fff; border-radius:2px;
       transition:transform .35s var(--ease), opacity .3s; }
     .rail-tab.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
     .rail-tab.open span:nth-child(2){ opacity:0; }
@@ -569,12 +569,14 @@
       .rail a.active .rail__icon{ box-shadow:none; color:#fff; }
     }
 
-    /* Ajustes de espaciado y tipografía en teléfono (menos hueco arriba, títulos a escala) */
+    /* Ajustes de espaciado y tipografía en teléfono (secciones más compactas y parejas) */
     @media (max-width:640px){
-      .section{ padding: clamp(2.5rem, 7vw, 3.5rem) 0 !important; }
-      .section__head{ margin-bottom: clamp(1.4rem, 4.5vw, 2rem) !important; }
+      .section{ padding: clamp(2rem, 5.5vw, 3rem) 0 !important; }
+      .section__head{ margin-bottom: clamp(1.2rem, 4vw, 1.7rem) !important; }
       .display{ font-size: clamp(2.05rem, 8.5vw, 2.9rem) !important; line-height:1.08 !important; }
       .lead{ font-size: clamp(1.05rem, 4.4vw, 1.3rem) !important; }
+      /* pequeño respiro a la derecha para que la pestaña de menú no tape el texto */
+      .container{ padding-right: 1.5rem; }
     }
   </style>
 </head>
