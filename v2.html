@@ -490,7 +490,10 @@
   </style>
 
   <style id="v2-locales2">
-    .section--locales{ background:var(--v2-bg); }
+    /* z-index + fondo opaco: evita que la sección siguiente (oscura) se pinte
+       sobre la última tarjeta de Locales (bug de repintado en Safari). */
+    .section--locales{ background:var(--v2-bg); position:relative; z-index:1; isolation:isolate; }
+    .section--locales .locales__grid{ position:relative; z-index:1; }
     .section--locales .locales2{ max-width:720px; margin:0 auto; }
     .section--locales .locales2__lead{ font-size:clamp(1.15rem,1.9vw,1.45rem); line-height:1.6; color:var(--v2-ink); margin:0 0 1.5rem; }
     .section--locales .locales2 p{ color:var(--v2-muted); line-height:1.7; margin:0 0 1.3rem; }
@@ -804,7 +807,7 @@
         <p>La actual Iglesia de Chamiza nace como testimonio de que la obra del Señor crece cuando su pueblo trabaja unido, con fe y amor. Hoy cuenta con autonomía pastoral y con un espacio dispuesto para seguir recibiendo a nuevas familias, anunciando el Evangelio y abriendo sus puertas para que más almas conozcan a Jesucristo.</p>
         <p class="locales2__close">Este hito nos llena de gratitud: nos recuerda que la obra crece cuando alcanzamos nuevos sectores y sembramos la Palabra donde el Señor abre camino.</p>
       </div>
-      <div class="locales__grid reveal">
+      <div class="locales__grid">
         <a class="locale" href="https://maps.app.goo.gl/oPs1dnFQN2wPgZKV9" target="_blank" rel="noopener">
           <span class="locale__name">Valle el Cardonal</span>
           <span class="locale__time">Domingo · 14:00 hrs</span>
