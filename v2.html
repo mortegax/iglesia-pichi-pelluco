@@ -525,23 +525,24 @@
     /* Botón flotante de WhatsApp con los colores de la página (no verde) */
     .wa-float{ background:linear-gradient(135deg,#7f9dff,#c26bff) !important; box-shadow:0 10px 30px rgba(120,90,220,.5) !important; animation:none !important; }
 
-    /* Botón de menú (hamburguesa) arriba-derecha + fondo — solo aparecen en móvil.
-       Va en la esquina (no en el borde central) para no tapar el texto. */
-    .rail-tab{ display:none; position:fixed; top:.85rem; right:.9rem; z-index:96;
+    /* Pestaña de menú a MEDIA PANTALLA (borde derecho) + fondo — solo en móvil.
+       z-index alto para que nunca quede detrás de la barra ni del contenido. */
+    .rail-tab{ display:none; position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:101;
       flex-direction:column; align-items:center; justify-content:center; gap:4.5px; cursor:pointer;
-      width:44px; height:44px; border-radius:13px;
-      background:rgba(16,18,42,.42); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-      border:1px solid rgba(255,255,255,.22); box-shadow:0 4px 16px rgba(0,0,0,.22); transition:background .3s; }
+      padding:15px 8px; border-radius:14px 0 0 14px;
+      background:rgba(16,18,42,.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.2); border-right:none; box-shadow:-6px 0 20px rgba(0,0,0,.28);
+      transition:background .3s; }
     .rail-tab span{ display:block; width:19px; height:2px; background:#fff; border-radius:2px;
       transition:transform .35s var(--ease), opacity .3s; }
     .rail-tab.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
     .rail-tab.open span:nth-child(2){ opacity:0; }
     .rail-tab.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
-    .rail-backdrop{ display:none; position:fixed; inset:0; z-index:94; background:rgba(4,6,24,0);
+    .rail-backdrop{ display:none; position:fixed; inset:0; z-index:98; background:rgba(4,6,24,0);
       transition:background .4s var(--ease); pointer-events:none; }
     .rail-backdrop.open{ background:rgba(4,6,24,.55); pointer-events:auto; }
 
-    /* Móvil: hamburguesa arriba-derecha (cerrado) + cuadrícula bento que baja desde ahí (abierto) */
+    /* Móvil: pestaña a media pantalla (cerrado) + cuadrícula bento que sale desde ahí (abierto) */
     @media (max-width:900px){
       .nav__toggle{ display:none !important; }
       .nav__links{ display:none !important; }
@@ -549,8 +550,8 @@
       .rail-backdrop{ display:block; }
 
       .rail{
-        right:12px; left:auto; top:66px; bottom:auto; transform:scale(.55);
-        transform-origin:top right; z-index:95;
+        right:14px; left:auto; top:50%; bottom:auto; transform:translateY(-50%) scale(.6);
+        transform-origin:center right; z-index:100;
         display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch;
         width:min(80vw,330px); max-width:none; max-height:78vh; overflow-y:auto; padding:12px;
         background:rgba(9,12,38,.96); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
@@ -558,7 +559,7 @@
         opacity:0; pointer-events:none;
         transition:opacity .35s var(--ease), transform .4s cubic-bezier(.16,1,.3,1);
       }
-      .rail.open{ opacity:1; pointer-events:auto; transform:scale(1); }
+      .rail.open{ opacity:1; pointer-events:auto; transform:translateY(-50%) scale(1); }
       .rail a{ flex-direction:column-reverse; align-items:flex-start; justify-content:flex-start; gap:9px;
         padding:13px 12px; border-radius:12px; background:rgba(255,255,255,.06); }
       .rail a.active{ background:linear-gradient(135deg,#7f9dff,#c26bff); }
@@ -570,9 +571,9 @@
 
     /* Ajustes de espaciado y tipografía en teléfono (menos hueco arriba, títulos a escala) */
     @media (max-width:640px){
-      .section{ padding: clamp(3rem, 9vw, 4.25rem) 0 !important; }
-      .section__head{ margin-bottom: clamp(1.5rem, 5vw, 2.25rem) !important; }
-      .display{ font-size: clamp(2.05rem, 8.5vw, 2.9rem) !important; }
+      .section{ padding: clamp(2.5rem, 7vw, 3.5rem) 0 !important; }
+      .section__head{ margin-bottom: clamp(1.4rem, 4.5vw, 2rem) !important; }
+      .display{ font-size: clamp(2.05rem, 8.5vw, 2.9rem) !important; line-height:1.08 !important; }
       .lead{ font-size: clamp(1.05rem, 4.4vw, 1.3rem) !important; }
     }
   </style>
