@@ -445,9 +445,15 @@
     .section--thanks .display{ color:#fff !important; }
     .section--thanks .thanks__grid{ display:block !important; max-width:860px; }
     .section--thanks .thanks__media{ display:none !important; }
-    .section--thanks .thanks__gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; margin:0 0 clamp(1.8rem,4vw,2.6rem); }
-    .section--thanks .thanks__gallery figure{ margin:0; aspect-ratio:3/4; border-radius:14px; background-size:cover; background-position:center; box-shadow:0 16px 36px rgba(0,0,0,.5); transition:transform .5s; }
-    .section--thanks .thanks__gallery figure:hover{ transform:translateY(-5px) scale(1.02); }
+    .section--thanks .thanks__gallery{ display:flex; gap:.9rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:0 0 .8rem; margin:0 0 .4rem; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.4) transparent; }
+    .section--thanks .thanks__gallery figure{ margin:0; flex:0 0 auto; width:min(360px,82vw); aspect-ratio:3/2; border-radius:14px; background-size:cover; background-position:center; box-shadow:0 16px 36px rgba(0,0,0,.5); scroll-snap-align:center; transition:transform .4s; }
+    .section--thanks .thanks__gallery figure:hover{ transform:translateY(-4px) scale(1.01); }
+    .section--thanks .thanks__gallery::-webkit-scrollbar{ height:6px; }
+    .section--thanks .thanks__gallery::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.35); border-radius:6px; }
+    .section--thanks .thanks__gallery::-webkit-scrollbar-track{ background:rgba(255,255,255,.08); border-radius:6px; }
+    .section--thanks .thanks__hint{ text-align:center; font-size:.8rem; letter-spacing:.06em; color:rgba(255,255,255,.6) !important; margin:0 0 clamp(1.6rem,3.5vw,2.4rem) !important; }
+    .section--thanks .thanks__hint span{ display:inline-block; animation:thanksNudge 1.4s ease-in-out infinite; }
+    @keyframes thanksNudge{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(5px); } }
     .section--thanks .thanks__hl{ background:linear-gradient(115deg,#ffd27a,#ff9ec6 55%,#b79bff); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:700; }
     .section--thanks .thanks__lead{ color:#fff !important; font-size:clamp(1.35rem,2.8vw,1.95rem) !important; line-height:1.42 !important; font-weight:500 !important; }
     .section--thanks .thanks__lead strong{ color:#ffe6b0 !important; font-weight:700; }
@@ -685,7 +691,7 @@
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v11</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v12</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
@@ -953,10 +959,15 @@
       </div>
       <div class="thanks__grid reveal">
         <div class="thanks__gallery">
-          <figure style="background-image:url('assets/img/fotos/culto-general-1.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/comunion-servicio-1.jpg')"></figure>
-          <figure style="background-image:url('assets/img/fotos/danza-adoracion.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/accion-gracias-1.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/accion-gracias-2.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/accion-gracias-3.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/accion-gracias-4.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/accion-gracias-5.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/accion-gracias-6.jpg')"></figure>
+          <figure style="background-image:url('assets/img/fotos/accion-gracias-7.jpg')"></figure>
         </div>
+        <p class="thanks__hint" aria-hidden="true">Desliza para ver más <span>→</span></p>
         <div class="thanks__text">
           <p class="thanks__lead">La <span class="thanks__hl">Acción de Gracias</span> es una de las actividades más significativas de nuestra iglesia. Cada año, la congregación se une en torno a este tiempo especial, que tiene un <strong>profundo sentido espiritual</strong> y también una dimensión material importante para el sostenimiento de la obra del Señor.</p>
           <p>Durante este periodo se realizan cultos, encuentros, visitas, charlas y distintas actividades que buscan fortalecer la fe, la comunión y el compromiso de los hermanos y hermanas con Dios y con su iglesia. Es un tiempo para recordar con gratitud lo que el Señor ha hecho, renovar nuestras fuerzas espirituales y disponer el corazón para servir con amor.</p>
