@@ -669,23 +669,23 @@
   <!-- Tarjetas de pastores: overlay editorial + isotipo + viñeta cinematográfica -->
   <style id="v2-pastores">
     .section--pastors .pastors__duo{ display:flex; gap:clamp(1rem,3vw,1.8rem); justify-content:center; flex-wrap:wrap; margin-bottom:clamp(2rem,5vw,3rem); }
-    .section--pastors .pastors__card{ position:relative; width:min(330px,44%); aspect-ratio:4/5; margin:0; padding:0 !important; border:none !important; border-radius:20px !important; overflow:hidden; background:#0e081e !important; box-shadow:0 18px 44px rgba(20,20,45,.22) !important; transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s !important; }
+    .section--pastors .pastors__card{ position:relative; width:min(380px,44%) !important; aspect-ratio:1/1; margin:0; padding:0 !important; border:none !important; border-radius:20px !important; overflow:hidden; background:#0e081e !important; box-shadow:0 18px 44px rgba(20,20,45,.22) !important; transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s !important; }
     .section--pastors .pastors__card:hover{ transform:translateY(-6px) !important; box-shadow:0 28px 58px rgba(20,20,45,.3) !important; }
-    .section--pastors .pastors__photo{ position:absolute !important; inset:0; width:100% !important; height:100% !important; aspect-ratio:auto !important; object-fit:cover !important; object-position:center 20% !important; filter:contrast(1.14) saturate(1.12) brightness(.92); transition:transform .6s ease; display:block; }
-    .section--pastors .pastors__card:hover .pastors__photo{ transform:scale(1.05); }
+    .section--pastors .pastors__card img.pastors__photo{ position:absolute !important; inset:0; width:100% !important; height:100% !important; aspect-ratio:auto !important; object-fit:cover !important; object-position:center 26% !important; transform:scale(1.32); transform-origin:50% 30%; filter:contrast(1.14) saturate(1.12) brightness(.92); transition:transform .6s ease; display:block; }
+    .section--pastors .pastors__card:hover img.pastors__photo{ transform:scale(1.4); }
     .section--pastors .pastors__grade{ position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse 82% 78% at 50% 42%, transparent 50%, rgba(8,5,22,.5) 100%); }
     .section--pastors .pastors__iso{ position:absolute !important; top:13px; right:13px; z-index:3; width:40px !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; opacity:.5; }
-    .section--pastors .pastors__cap{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:30px 18px 17px !important; text-align:left !important; background:linear-gradient(to top, rgba(13,7,28,.96), rgba(13,7,28,.34) 42%, transparent 68%) !important; }
+    .section--pastors .pastors__cap{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:22px 18px 16px !important; text-align:left !important; background:linear-gradient(to top, rgba(11,6,24,.95) 0%, rgba(11,6,24,.5) 24%, transparent 52%) !important; }
     .section--pastors .pastors__line{ display:block; width:36px; height:3px; border-radius:3px; background:linear-gradient(135deg,#7f9dff,#c26bff); margin-bottom:10px; }
     .section--pastors .pastors__role{ display:block; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:#d9c7ff; }
     .section--pastors .pastors__name{ display:block; font-size:clamp(1.08rem,2.2vw,1.32rem); font-weight:600; line-height:1.15; color:#fff !important; margin-top:4px; }
-    @media(max-width:640px){ .section--pastors .pastors__card{ width:min(360px,86vw); } }
+    @media(max-width:640px){ .section--pastors .pastors__card{ width:min(360px,86vw) !important; } }
   </style>
 </head>
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v9</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v10</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
