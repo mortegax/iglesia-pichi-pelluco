@@ -597,8 +597,9 @@
       align-items:center; justify-content:center; color:#fff; z-index:1;
       box-shadow:0 0 0 4px var(--v2-soft), 0 5px 13px rgba(120,90,220,.22); }
     .sched-ic svg{ width:19px; height:19px; }
-    .sched-ic--hands svg{ width:15px; height:15px; }
-    .sched-ic--hands svg:last-child{ transform:scaleX(-1); margin-left:-4px; }
+    .sched-ic--hands svg{ width:14px; height:14px; }
+    .sched-ic--hands svg:first-child{ transform:rotate(-17deg); }
+    .sched-ic--hands svg:last-child{ transform:scaleX(-1) rotate(-17deg); margin-left:-4px; }
     .sched-card{ border-radius:14px; padding:12px 15px; }
     .sched-day{ font-size:14px; font-weight:700; margin-bottom:4px; letter-spacing:.01em; }
     .sched-a{ display:flex; justify-content:space-between; align-items:baseline; font-size:13.5px; padding:3px 0; }
@@ -617,7 +618,7 @@
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v1</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v2</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
