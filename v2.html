@@ -512,10 +512,10 @@
   <style id="v2-rail">
     .rail{ position:fixed; right:.55rem; top:50%; transform:translateY(-50%); z-index:85; display:flex; flex-direction:column; gap:.5rem; align-items:flex-end; }
     .rail a{ display:flex; align-items:center; gap:.5rem; justify-content:flex-end; text-decoration:none; }
-    .rail__label{ font-size:.72rem; font-weight:600; color:#fff; background:rgba(16,18,42,.55); backdrop-filter:blur(8px); padding:.28rem .7rem; border-radius:100px; white-space:nowrap; opacity:0; transform:translateX(8px); transition:opacity .3s var(--ease), transform .3s var(--ease); pointer-events:none; }
+    .rail__label{ font-size:.72rem; font-weight:600; color:#fff; background:rgba(18,20,44,.82); padding:.28rem .7rem; border-radius:100px; white-space:nowrap; opacity:0; transform:translateX(8px); transition:opacity .3s var(--ease), transform .3s var(--ease); pointer-events:none; }
     .rail__icon{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; flex:none;
-      background:rgba(16,18,42,.34); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.16);
-      color:rgba(255,255,255,.85); transition:background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease), border-color .35s; }
+      background:rgba(16,18,42,.5); border:1px solid rgba(255,255,255,.16);
+      color:rgba(255,255,255,.9); transition:background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease), border-color .35s; }
     .rail__icon svg{ width:19px; height:19px; }
     .rail a:hover .rail__icon{ transform:scale(1.08); }
     .rail a:hover .rail__label{ opacity:1; transform:translateX(0); }
@@ -536,7 +536,7 @@
     .rail-tab{ display:none; position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:101;
       flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer;
       padding:12px 6px; border-radius:12px 0 0 12px;
-      background:rgba(16,18,42,.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      background:rgba(20,22,48,.92);
       border:1px solid rgba(255,255,255,.2); border-right:none; box-shadow:-6px 0 20px rgba(0,0,0,.28);
       transition:background .3s; }
     .rail-tab span{ display:block; width:16px; height:2px; background:#fff; border-radius:2px;
@@ -560,7 +560,7 @@
         transform-origin:center right; z-index:100;
         display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch;
         width:min(80vw,330px); max-width:none; max-height:78vh; overflow-y:auto; padding:12px;
-        background:rgba(9,12,38,.96); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+        background:rgba(9,12,38,.98);
         border:1px solid rgba(255,255,255,.14); border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.5);
         opacity:0; pointer-events:none;
         transition:opacity .35s var(--ease), transform .4s cubic-bezier(.16,1,.3,1);
