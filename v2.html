@@ -289,7 +289,7 @@
     .footer__copy{ color:rgba(255,255,255,.5) !important; }
     .footer__affiliation span{ color:rgba(255,255,255,.58) !important; }
     .footer__emblem{ opacity:.98; }
-    .footer__logo{ filter:brightness(0) invert(1); }
+    .footer__logo{ filter:none !important; height:58px !important; width:auto; }
 
     /* ---- Revelación por capas (Leer más) ---- */
     .v2-more{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s var(--ease); }
@@ -350,11 +350,15 @@
 
     /* ---- Fe: lista editorial con números enormes ---- */
     .section--faith .beliefs{ display:block !important; max-width:920px; margin:0 auto; }
-    .section--faith .beliefs li{ background:transparent !important; border:none !important;
-      border-top:1px solid var(--v2-line) !important; border-radius:0 !important; padding:1.15rem 0 !important; align-items:center; }
+    .section--faith .beliefs li{ position:relative; background:transparent !important; border:none !important;
+      border-top:1px solid var(--v2-line) !important; border-radius:0 !important; padding:1.15rem 1rem 1.15rem 1.6rem !important; align-items:center;
+      transition:background .35s ease, transform .35s ease !important; }
+    .section--faith .beliefs li::before{ content:""; position:absolute; left:0; top:16%; bottom:16%; width:4px; border-radius:0 4px 4px 0; background:linear-gradient(180deg,#7f9dff,#c26bff); opacity:.9; }
     .section--faith .beliefs li:last-child{ border-bottom:1px solid var(--v2-line) !important; }
-    .section--faith .beliefs li:hover{ transform:none !important; background:transparent !important; }
-    .section--faith .beliefs__num{ font-size:clamp(2.6rem,5.5vw,4rem) !important; min-width:5.2rem; line-height:1; }
+    .section--faith .beliefs li:hover{ transform:translateX(6px) !important; background:linear-gradient(90deg,rgba(150,120,255,.11),rgba(150,120,255,0) 75%) !important; }
+    .section--faith .beliefs li:hover::before{ opacity:1; box-shadow:0 0 14px rgba(150,120,255,.5); }
+    .section--faith .beliefs__num{ font-size:clamp(2.6rem,5.5vw,4rem) !important; min-width:5.2rem; line-height:1; color:#7d6cf0 !important; transition:transform .35s ease; }
+    .section--faith .beliefs li:hover .beliefs__num{ transform:scale(1.06); }
     .section--faith .beliefs p{ font-size:clamp(1.05rem,1.7vw,1.35rem) !important; color:var(--v2-muted) !important; }
 
     /* ---- Revelación: SIN transform (una regla vieja dejaba el contenido corrido 66px
@@ -650,11 +654,22 @@
     .g-rest{ background:linear-gradient(135deg,#b9bcc9,#9498a8); }
     @media (max-width:560px){ .sched-n{ padding-left:48px; } .sched-a{ font-size:13px; } }
   </style>
+  <!-- Ritmo de fondos: alterna blanco <-> lila muy suave (on-brand) para articular cada transición -->
+  <style id="v2-rhythm">
+    /* Secciones con tinte lila suave */
+    .section--pastors, .section--locales, .section--gallery, .section--agenda, .section--contact{ background:#f4f2fb !important; }
+    /* Secciones blancas (rompen el tinte) */
+    .section--welcome, .section--faith, .section--ministries, .section--schedule, .section--social{ background:#ffffff !important; }
+    /* Costura fina superior en las secciones claras: borde nítido en cada paso */
+    .section--pastors, .section--faith, .section--locales, .section--ministries, .section--gallery, .section--schedule, .section--agenda, .section--social, .section--contact{ border-top:1px solid rgba(20,20,45,.055); }
+    /* Costura entre las dos secciones oscuras seguidas (historia -> visión) */
+    .section--vision{ border-top:1px solid rgba(255,255,255,.10); }
+  </style>
 </head>
 <body>
 
   <!-- Marcador de versión (temporal, para saber si el deploy cargó) -->
-  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v7</div>
+  <div id="verbadge" style="position:fixed;top:6px;left:6px;z-index:99999;background:#111;color:#fff;font:700 11px/1 monospace;padding:4px 7px;border-radius:6px;opacity:.9;pointer-events:none;">v8</div>
 
 
   <!-- Filtro gooey para el indicador líquido del menú -->
@@ -1660,7 +1675,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__inner">
-      <img src="assets/img/logo-negro.svg" alt="IMPCH Pichi Pelluco" class="footer__logo" />
+      <img src="assets/img/isotipo-grad.svg" alt="Iglesia Pichi Pelluco" class="footer__logo" />
       <p class="footer__verse">“Una cosa he demandado a Jehová, ésta buscaré: que esté yo en la casa de Jehová todos los días de mi vida.” — Salmo 27:4</p>
       <div class="footer__affiliation">
         <img src="assets/img/fotos/impch-emblema.png" alt="Emblema Iglesia Metodista Pentecostal de Chile" class="footer__emblem" />
