@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iglesia Metodista Pentecostal de Chile · Pichi Pelluco</title>
+  <title>Iglesia Pichi Pelluco</title>
   <meta name="description" content="Iglesia Metodista Pentecostal de Chile, Población Pichi Pelluco, Puerto Montt. Un lugar de fe, restauración y esperanza. Libertad y Adoración." />
   <meta name="theme-color" content="#000F5F" />
   <link rel="icon" type="image/svg+xml" href="assets/img/isotipo.svg" />
@@ -12,11 +12,16 @@
   <meta property="og:title" content="Iglesia Metodista Pentecostal de Chile · Pichi Pelluco" />
   <meta property="og:description" content="Un espacio de fe, restauración y esperanza. Libertad y Adoración." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://iglesiapichipelluco.cl/" />
+  <meta property="og:image" content="https://iglesiapichipelluco.cl/assets/img/fotos/hero.jpg" />
+  <meta property="og:site_name" content="Iglesia Pichi Pelluco" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://iglesiapichipelluco.cl/" />
 
-  <!-- Fonts (Montserrat — coincide con el logo) -->
+  <!-- Fuente v2: Space Grotesk (una sola familia, con sus variaciones de peso) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/styles.css" />
 
@@ -122,8 +127,594 @@
     /* Reproductor de video local (intro) */
     .video-modal__frame video { width: 100%; height: 100%; display: block; background: #000; }
   </style>
+
+  <!-- ============================================================
+       TEMA v2 — Minimal claro (estilo Apple). Solo afecta a v2.html
+       ============================================================ -->
+  <style id="v2-theme">
+    :root{
+      --v2-bg:#ffffff; --v2-soft:#f5f5f7; --v2-ink:#111114; --v2-ink-2:#1d1d1f;
+      --v2-muted:#6e6e73; --v2-line:rgba(0,0,0,.10); --v2-line-2:rgba(0,0,0,.06);
+      /* Una sola familia tipográfica (con sus variaciones de peso) para todo v2 */
+      --serif: 'Space Grotesk', sans-serif;
+      --sans: 'Space Grotesk', sans-serif;
+    }
+    html{ scroll-behavior:auto; }   /* el scroll suave al hacer clic lo maneja JS (más elegante) */
+    body{ background:var(--v2-bg); color:var(--v2-ink); -webkit-font-smoothing:antialiased; font-family:var(--sans); }
+    /* Space Grotesk no trae cursiva real: se usa peso/tracking en vez de itálica para acentos */
+    .hero__tagline, .vision__lead, .pastor blockquote, .schedule__time, .history__quote p, .footer__verse, .v2-intro__skip{ font-style:normal !important; }
+
+    /* ---- Intro overlay ---- */
+    .v2-intro{ position:fixed; inset:0; z-index:9999; background:#fff; display:flex; align-items:center; justify-content:center;
+      transition:opacity .9s ease, visibility .9s ease; }
+    .v2-intro.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+    .v2-intro__vid{ width:min(90vw,1100px); height:auto; max-height:82vh; object-fit:contain; }
+    .v2-intro__skip{ position:absolute; bottom:2rem; right:2rem; background:none; border:1px solid var(--v2-line);
+      color:var(--v2-muted); font:600 .9rem/1 var(--sans); letter-spacing:.02em; padding:.7rem 1.3rem; border-radius:100px; cursor:pointer;
+      transition:background .3s, color .3s; }
+    .v2-intro__skip:hover{ background:var(--v2-ink); color:#fff; border-color:var(--v2-ink); }
+
+    /* ---- Aire y tipografía protagonista ---- */
+    .section{ padding: clamp(3rem, 6vw, 5.25rem) 0 !important; }
+    .container{ width:min(1120px, 90vw); }
+    .section__head{ max-width:900px; margin-bottom: clamp(2rem,4vw,3.25rem); }
+    /* La aparición de secciones usa solo fundido (sin transform): evita que en
+       Safari quede una capa mal recortada que "corta" las tarjetas al final de una sección. */
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+    .display{ color:var(--v2-ink) !important; font-weight:700 !important; letter-spacing:-.035em !important;
+      font-size:clamp(2.7rem, 7.5vw, 5.6rem) !important; line-height:1.02 !important; }
+    .display--light{ color:var(--v2-ink) !important; }
+    .kicker{ color:var(--v2-muted) !important; letter-spacing:.24em; font-weight:600; padding-left:0; }
+    .kicker::before{ display:none; }
+    .kicker--light{ color:var(--v2-muted) !important; }
+    .lead{ color:var(--v2-muted) !important; font-family:var(--sans) !important; font-weight:400;
+      font-size:clamp(1.2rem, 1.9vw, 1.6rem) !important; line-height:1.5; letter-spacing:-.01em; }
+
+    /* ---- Navbar: transparente sobre el hero, claro solo al hacer scroll (igual que el original) ---- */
+    .nav.scrolled{ background:rgba(255,255,255,.82); backdrop-filter:saturate(180%) blur(20px); box-shadow:0 1px 0 var(--v2-line-2); padding:.7rem 0; }
+    .nav.scrolled .nav__divider{ background:var(--v2-line) !important; }
+    .nav.scrolled .nav__eyebrow{ color:var(--v2-muted) !important; }
+    .nav.scrolled .nav__wordmark{ color:var(--v2-ink) !important; }
+    .nav.scrolled .nav__links a{ color:var(--v2-ink) !important; font-weight:500; opacity:.75; }
+    .nav.scrolled .nav__links a:hover{ opacity:1; }
+    .nav.scrolled .nav__toggle span{ background:var(--v2-ink) !important; }
+
+    /* ---- Layout: menú centrado. La marca aparece SOLO al hacer scroll ---- */
+    .nav__inner{ position: relative; justify-content: center; }
+    .nav__brand{ display: none !important; }   /* oculta al abrir (sobre el hero) */
+    .nav__divider, .nav__brand-text{ display: none !important; }   /* solo el isotipo, sin texto */
+    /* Al bajar y cambiar la barra a claro, reaparece SOLO el isotipo (a color) a la izquierda */
+    .nav.scrolled .nav__brand{ display: flex !important; position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+
+    /* ---- Menú centrado con indicador líquido (gooey). "Visítanos" es un link normal más ---- */
+    .nav__links{ gap: 0.3rem; position: relative; }
+    .nav__links a{ font-size: 0.85rem; font-weight: 500; padding: 0.5rem 0.9rem; border-radius: 100px; position: relative; z-index: 1; transition: color 0.35s var(--ease); }
+    .nav__links a::after{ display: none !important; }              /* quita el subrayado base */
+    .nav__links a:hover, .nav.scrolled .nav__links a:hover{ color: #fff !important; opacity: 1 !important; }
+    /* "Visítanos" pierde la píldora por defecto y se ve igual que los demás */
+    .nav__cta{ background: none !important; box-shadow: none !important; padding: 0.5rem 0.9rem !important; margin-left: 0 !important; font-weight: 500 !important; color: rgba(255,255,255,0.85) !important; transform: none !important; }
+    .nav.scrolled .nav__cta{ color: var(--v2-ink) !important; }
+
+    .nav__goo{ position: absolute; inset: 0; z-index: 0; filter: url(#goo); pointer-events: none; }
+    .nav__blob{
+      position: absolute; top: 50%; left: 0; height: 36px; margin-top: -18px; width: 0;
+      border-radius: 100px; background: linear-gradient(90deg,#7f9dff,#c26bff); opacity: 0;
+      transition: transform 0.7s cubic-bezier(.22,1,.36,1), width 0.7s cubic-bezier(.22,1,.36,1), opacity 0.35s ease;
+    }
+    .nav__blob--trail{
+      transition: transform 1s cubic-bezier(.22,1,.36,1), width 1s cubic-bezier(.22,1,.36,1), opacity 0.5s ease;
+    }
+    @media (max-width: 900px){ .nav__goo{ display: none !important; } }
+
+    /* En móvil: hamburguesa siempre a la derecha; la marca (al bajar) va a la izquierda en flujo */
+    @media (max-width: 900px){
+      .nav__inner{ justify-content: space-between; }
+      .nav__toggle{ margin-left: auto; }
+      .nav.scrolled .nav__brand{ position: static; transform: none; }
+    }
+
+    /* ---- HERO: fondo oscuro original, contenido centrado (sin indicador de scroll) ---- */
+    .hero{ padding: 6rem 1.5rem 3.5rem !important; }
+    .hero__photo{ background-position: 50% 44% !important; }
+    /* PC: leve zoom para llenar; foto centrada (móvil recorta a los lados manteniendo el púlpito) */
+    @media (min-width: 820px){ .hero__photo{ transform: scale(1.12) !important; } }
+    @media (max-width: 640px){
+      .hero{ padding: 5rem 1.25rem 5rem !important; }
+      .section--welcome{ padding-top: clamp(2rem,7vw,3rem) !important; }
+      .section--vision{ padding-bottom: clamp(5rem,15vw,7.5rem) !important; }
+    }
+
+    /* ---- Fondos: todo claro, ritmo suave blanco / gris Apple ---- */
+    .section--welcome{ background:var(--v2-bg) !important; }
+    .section--history{ background:var(--v2-soft) !important; }
+    .section--pastors{ background:var(--v2-bg) !important; }
+    .section--schedule{ background:var(--v2-soft) !important; }
+    .section--thanks{ background:var(--v2-bg) !important; }
+    .section--agenda{ background:var(--v2-soft) !important; }
+    .section--ministries{ background:var(--v2-bg) !important; }
+    .section--gallery{ background:var(--v2-soft) !important; }
+    .section--social{ background:var(--v2-bg) !important; }
+    .section--contact{ background:var(--v2-soft) !important; }
+
+    /* ---- VISIÓN: foto contenida al costado + texto con color ---- */
+    .section--vision{ background:#0b0817 !important; color:#fff !important; overflow:hidden; }
+    .section--vision::after{ display:none !important; }
+    .section--vision::before{ content:""; position:absolute; inset:0; z-index:0; background:radial-gradient(115% 90% at 84% 6%, rgba(140,105,245,.30), transparent 55%), radial-gradient(100% 85% at 6% 94%, rgba(90,120,255,.22), transparent 55%); }
+    .section--vision .vision__bg{ display:none !important; }
+    .section--vision .container{ position:relative; z-index:1; }
+    .section--vision .vision__layout{ display:grid; grid-template-columns:1.02fr .98fr; gap:clamp(2rem,5vw,4.2rem); align-items:center; }
+    @media(max-width:840px){ .section--vision .vision__layout{ grid-template-columns:1fr; gap:2.4rem; } }
+    .section--vision .kicker--light{ color:rgba(255,255,255,.75) !important; }
+    .section--vision .display--light{ color:#fff !important; font-size:clamp(2.2rem,5.2vw,3.5rem) !important; line-height:1.06; margin-bottom:1.2rem; }
+    .section--vision .vision__lead{ color:#fff !important; font-size:clamp(1.16rem,1.9vw,1.42rem) !important; line-height:1.55 !important; }
+    .section--vision .vision__lead strong{ background:linear-gradient(120deg,#a9b8ff,#e4a9ff); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:600; }
+    .section--vision .vision__body{ color:rgba(255,255,255,.82) !important; margin-top:1.1rem; }
+    .section--vision .vision__consigna{ margin-top:1.8rem; font-size:clamp(1.3rem,2.3vw,1.7rem); font-weight:500; color:#fff; line-height:1.3; }
+    .section--vision .vision__kicker{ display:block; font-size:clamp(1rem,1.7vw,1.35rem); font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:.75rem; background:linear-gradient(120deg,#8fa6ff,#d79bff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .section--vision .vision__figure{ position:relative; margin:0; }
+    .section--vision .vision__slider{ position:relative; max-width:420px; margin:0 auto; }
+    .section--vision .vision__gallery{ display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; border-radius:20px; }
+    .section--vision .vision__gallery::-webkit-scrollbar{ display:none; }
+    .section--vision .vision__gallery figure{ margin:0; flex:0 0 100%; width:100%; aspect-ratio:4/5; border-radius:20px; background-size:cover; background-position:center; box-shadow:0 30px 70px rgba(0,0,0,.55); scroll-snap-align:center; }
+    .section--vision .vision__arrow{ position:absolute; top:50%; transform:translateY(-50%); z-index:5; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(14,9,26,.75); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,.45); transition:background .25s,border-color .25s,transform .25s,opacity .25s; }
+    .section--vision .vision__arrow:hover{ background:linear-gradient(135deg,#7f9dff,#c26bff); border-color:transparent; transform:translateY(-50%) scale(1.06); }
+    .section--vision .vision__arrow svg{ width:20px; height:20px; }
+    .section--vision .vision__arrow--prev{ left:-6px; }
+    .section--vision .vision__arrow--next{ right:-6px; }
+    .section--vision .vision__arrow[disabled]{ opacity:.28; pointer-events:none; }
+
+    /* ---- FE claro ---- */
+    .section--faith{ background:var(--v2-soft) !important; color:var(--v2-ink) !important; }
+    .section--faith::before{ display:none !important; }
+    .section--faith .kicker--light{ color:var(--v2-muted) !important; }
+    .section--faith .display--light{ color:var(--v2-ink) !important; }
+    .beliefs li{ background:#fff !important; border:1px solid var(--v2-line) !important; }
+    .beliefs p{ color:var(--v2-muted) !important; } .beliefs strong{ color:var(--v2-ink) !important; }
+
+    /* ---- Tarjetas minimal (hairline, sin sombras pesadas) ---- */
+    .schedule__item, .ministry, .locale, .pastors__card, .media-card, .album-card, .agenda__frame,
+    .contact__map, .thanks__media img, .history__photo, .history__quote{
+      box-shadow:none !important; border:1px solid var(--v2-line) !important; border-radius:18px !important;
+    }
+    .ministry::after{ display:none !important; }
+    .schedule__item{ background:#fff !important; }
+    .schedule__item--feature{ background:var(--v2-ink) !important; border:none !important; }
+    .schedule__day{ color:var(--v2-muted) !important; } .schedule__item--feature .schedule__day{ color:rgba(255,255,255,.7) !important; }
+    .schedule__name{ color:var(--v2-ink) !important; } .schedule__time{ color:var(--v2-ink) !important; }
+    .schedule__rest{ color:var(--v2-muted) !important; }
+    .locale{ background:#fff !important; } .locale__name{ color:var(--v2-ink) !important; }
+    .ministry h3{ color:var(--v2-ink) !important; } .ministry p{ color:var(--v2-muted) !important; }
+    .ministry__icon{ box-shadow:none !important; }
+    .history__text p{ color:var(--v2-muted) !important; } .history__text strong{ color:var(--v2-ink) !important; }
+    .history__quote p{ color:var(--v2-ink) !important; } .history__badge{ box-shadow:none !important; }
+    .pastors__card figcaption{ color:var(--v2-ink) !important; }
+    .thanks__text p{ color:var(--v2-muted) !important; } .thanks__lead{ color:var(--v2-ink) !important; }
+    .media-card__title{ color:var(--v2-ink) !important; }
+    .contact__value, .contact__list a{ color:var(--v2-ink) !important; }
+    .contact__label{ color:var(--v2-muted) !important; }
+    .contact__socials a{ border-color:var(--v2-line) !important; color:var(--v2-ink) !important; display:inline-flex !important; align-items:center; gap:.5rem; }
+    .contact__socials a svg{ width:16px; height:16px; flex:none; }
+    .social__pill-icon{ width:18px; height:18px; flex:none; }
+
+    /* ---- Footer claro ---- */
+    .footer{ background:linear-gradient(165deg,#171233 0%,#241a49 52%,#3a2168 100%) !important; color:rgba(255,255,255,.72) !important; border-top:none !important; position:relative; overflow:hidden; }
+    .footer::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#7f9dff,#c26bff); z-index:2; }
+    .footer::after{ content:""; position:absolute; top:-40%; left:50%; transform:translateX(-50%); width:640px; height:640px; max-width:120%; border-radius:50%; background:radial-gradient(circle, rgba(160,120,255,.28), transparent 62%); pointer-events:none; z-index:0; }
+    .footer__inner{ position:relative; z-index:1; }
+    .footer__verse{ color:#fff !important; }
+    .footer__copy{ color:rgba(255,255,255,.5) !important; }
+    .footer__affiliation span{ color:rgba(255,255,255,.58) !important; }
+    .footer__emblem{ opacity:.98; }
+    .footer__logo{ filter:none !important; height:58px !important; width:auto; }
+
+    /* ---- Revelación por capas (Leer más) ---- */
+    .v2-more{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s var(--ease); }
+    .v2-more > div{ overflow:hidden; }
+    .v2-more.open{ grid-template-rows:1fr; }
+    .v2-more.open > div{ padding-top:.2rem; }
+    .v2-readmore{ margin-top:1.2rem; background:none; border:none; cursor:pointer; padding:0;
+      font:700 .95rem/1 var(--sans); color:var(--purple); display:inline-flex; align-items:center; gap:.45rem; letter-spacing:.01em; }
+    .v2-readmore::after{ content:"+"; font-size:1.1rem; transition:transform .3s; }
+    .v2-readmore.open::after{ content:"\2013"; }
+
+    /* ---- Entradas al hacer scroll (refinadas) ---- */
+    .reveal{ transform:none !important; }
+    @media (prefers-reduced-motion: reduce){ .v2-intro{ display:none !important; } }
+  </style>
+
+  <style id="v2-theme-2">
+    /* ---- Horarios: timetable editorial (fix domingo + orden) ---- */
+    .section--schedule .schedule{ display:block !important; max-width:860px; margin:0 auto !important; }
+    .section--schedule .schedule__item,
+    .section--schedule .schedule__item--feature,
+    .section--schedule .schedule__item--rest{
+      display:grid !important; grid-template-columns:190px 1fr; gap:1rem 2.5rem; align-items:baseline;
+      background:transparent !important; border:none !important; border-top:1px solid var(--v2-line) !important;
+      border-radius:0 !important; padding:1.8rem 0 !important; box-shadow:none !important; }
+    .section--schedule .schedule__item:last-child{ border-bottom:1px solid var(--v2-line) !important; }
+    .section--schedule .schedule__item:hover{ transform:none !important; box-shadow:none !important; }
+    .section--schedule .schedule__item::before{ display:none !important; }
+    .section--schedule .schedule__day{ font-size:1.3rem !important; font-weight:700 !important; letter-spacing:-.01em !important;
+      text-transform:none !important; color:var(--v2-ink) !important; }
+    .section--schedule .schedule__item--feature .schedule__day{ color:var(--v2-ink) !important; }
+    .section--schedule .schedule__activities{ margin-top:0 !important; gap:.8rem !important; }
+    .section--schedule .schedule__activities li{ border-bottom:none !important; padding-bottom:0 !important;
+      justify-content:flex-start; gap:1.4rem; }
+    .section--schedule .schedule__name{ color:var(--v2-ink) !important; font-weight:500 !important; font-size:1.08rem !important; }
+    .section--schedule .schedule__time{ color:var(--v2-muted) !important; font-family:var(--serif) !important;
+      font-size:1.3rem !important; font-weight:600; margin-top:0 !important; min-width:78px; }
+    .section--schedule .schedule__rest{ color:var(--v2-muted) !important; font-style:italic; margin-top:0 !important; }
+    @media(max-width:620px){ .section--schedule .schedule__item,
+      .section--schedule .schedule__item--feature,
+      .section--schedule .schedule__item--rest{ grid-template-columns:1fr !important; gap:.4rem !important; } }
+
+    /* ---- Historia: segundo momento a pantalla completa ---- */
+    .section--history{ background:#0a0a0c !important; color:#fff !important; position:relative; overflow:hidden; }
+    .section--history::after{ content:""; position:absolute; inset:0; z-index:0;
+      background:url("assets/img/fotos/historia.jpg") center/cover no-repeat; opacity:.42; }
+    .section--history::before{ content:""; position:absolute; inset:0; z-index:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.48)); }
+    .section--history .container{ position:relative; z-index:1; }
+    .section--history .grid-2{ display:block !important; }
+    .section--history .history__media{ display:none !important; }
+    .section--history .history__text{ max-width:840px; }
+    .section--history .kicker{ color:rgba(255,255,255,.72) !important; }
+    .section--history .display{ color:#fff !important; }
+    .section--history .history__text p{ color:rgba(255,255,255,.86) !important; }
+    .section--history .history__lead{ font-size:clamp(1.18rem,2vw,1.44rem) !important; line-height:1.55 !important; color:#fff !important; }
+    .section--history .history__text strong{ color:#ffcf8a !important; font-weight:600; }
+    .section--history .v2-readmore{ color:#fff !important; }
+
+    /* ---- Fe: lista editorial con números enormes ---- */
+    .section--faith .beliefs{ display:block !important; max-width:920px; margin:0 auto; }
+    .section--faith .beliefs li{ position:relative; background:transparent !important; border:none !important;
+      border-top:1px solid var(--v2-line) !important; border-radius:0 !important; padding:1.15rem 1rem 1.15rem 1.6rem !important; align-items:center;
+      transition:background .35s ease, transform .35s ease !important; }
+    .section--faith .beliefs li::before{ content:""; position:absolute; left:0; top:16%; bottom:16%; width:4px; border-radius:0 4px 4px 0; background:linear-gradient(180deg,#7f9dff,#c26bff); opacity:.9; }
+    .section--faith .beliefs li:last-child{ border-bottom:1px solid var(--v2-line) !important; }
+    .section--faith .beliefs li:hover{ transform:translateX(6px) !important; background:linear-gradient(90deg,rgba(150,120,255,.11),rgba(150,120,255,0) 75%) !important; }
+    .section--faith .beliefs li:hover::before{ opacity:1; box-shadow:0 0 14px rgba(150,120,255,.5); }
+    .section--faith .beliefs__num{ font-size:clamp(2.6rem,5.5vw,4rem) !important; min-width:5.2rem; line-height:1; color:#7d6cf0 !important; transition:transform .35s ease; }
+    .section--faith .beliefs li:hover .beliefs__num{ transform:scale(1.06); }
+    .section--faith .beliefs p{ font-size:clamp(1.05rem,1.7vw,1.35rem) !important; color:var(--v2-muted) !important; }
+
+    /* ---- Revelación: SIN transform (una regla vieja dejaba el contenido corrido 66px
+       y lo cortaba al final de cada sección). Se deja el contenido en su sitio. ---- */
+    .reveal{ transform:none !important; transition:none !important; }
+  </style>
+
+  <style id="v2-theme-3">
+    /* ---- Redes Sociales: rieles editoriales (inspiración Locomotive / MILL3) ---- */
+    .section--social .social__intro{ max-width:760px; margin:0 auto; }
+    .section--social .social__cta{ margin-top:2rem; }
+    .section--social .social__cta a{ border-color:var(--v2-line) !important; color:var(--v2-ink) !important; }
+    .section--social .media-row{ margin-top:clamp(3.5rem,6vw,5.5rem) !important; }
+    .section--social .media-row__title{ font-family:var(--sans) !important; font-weight:700 !important;
+      letter-spacing:-.025em !important; font-size:clamp(1.7rem,3.4vw,2.6rem) !important; color:var(--v2-ink) !important; }
+    .section--social .media-row__sub{ color:var(--v2-muted) !important; font-size:1.02rem !important; margin-bottom:1.8rem !important; }
+    .section--social .media-scroll{ gap:1.6rem !important; padding:.25rem .25rem 1.8rem !important; }
+    .section--social .media-card{ flex:0 0 clamp(300px, 34vw, 440px) !important; border:1px solid var(--v2-line) !important;
+      border-radius:20px !important; box-shadow:none !important; background:#fff !important; overflow:hidden !important;
+      transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s !important; }
+    .section--social .media-card:hover{ transform:translateY(-10px) !important; box-shadow:0 28px 64px rgba(0,0,0,.12) !important; }
+    .section--social .media-card__thumb{ border-radius:0 !important; }
+    .section--social .media-card__thumb img{ transition:transform .7s cubic-bezier(.16,1,.3,1) !important; }
+    .section--social .media-card:hover .media-card__thumb img{ transform:scale(1.06) !important; }
+    .section--social .media-card__play svg{ width:66px !important; height:66px !important;
+      filter:drop-shadow(0 6px 16px rgba(0,0,0,.35)) !important; }
+    .section--social .media-card__title{ font-size:1.06rem !important; line-height:1.35 !important;
+      padding:1.15rem 1.25rem 1.4rem !important; color:var(--v2-ink) !important; font-weight:600 !important; }
+    .section--social .media-scroll::-webkit-scrollbar{ height:6px !important; }
+    .section--social .media-scroll::-webkit-scrollbar-thumb{ background:var(--v2-line) !important; }
+    @media(max-width:620px){ .section--social .media-card{ flex:0 0 80vw !important; } }
+  </style>
+
+  <style id="v2-theme-4">
+    .section--social .container{ max-width:none; }
+    .section--social .social__editorial{ max-width:1120px; margin:0 auto; }
+    .section--social .social__statement{ font-family:var(--sans) !important; font-weight:600 !important;
+      letter-spacing:-.025em; font-size:clamp(1.9rem,4.4vw,3.4rem) !important; line-height:1.14 !important;
+      color:var(--v2-ink) !important; max-width:24ch; margin:0 0 3.2rem !important; }
+    .section--social .social__cols{ columns:2; column-gap:3.5rem; }
+    .section--social .social__cols p{ color:var(--v2-muted) !important; font-size:1.05rem; line-height:1.62;
+      margin:0 0 1.2rem; break-inside:avoid; }
+    @media(max-width:760px){ .section--social .social__cols{ columns:1; } }
+    .section--social .social__platforms{ display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:2.8rem; }
+    .section--social .social__pill{ display:inline-flex; align-items:center; gap:.7rem; padding:.9rem 1.7rem;
+      border:none; border-radius:100px; font-weight:600; color:#fff;
+      box-shadow:0 8px 22px rgba(20,20,45,.14);
+      transition:filter .3s, box-shadow .3s, transform .3s; }
+    .section--social .social__pill--fb{ background:#1877f2; box-shadow:0 8px 22px rgba(24,119,242,.28); }
+    .section--social .social__pill--ig{ background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); box-shadow:0 8px 22px rgba(220,39,67,.28); }
+    .section--social .social__pill--yt{ background:#ff0000; box-shadow:0 8px 22px rgba(255,0,0,.26); }
+    .section--social .social__pill:hover{ transform:translateY(-3px); filter:brightness(1.07) saturate(1.05); box-shadow:0 14px 30px rgba(20,20,45,.22); }
+    .section--social .social__pill-arrow{ transition:transform .3s; }
+    .section--social .social__pill:hover .social__pill-arrow{ transform:translate(3px,-3px); }
+    .section--social .social__marquee{ margin:clamp(4rem,8vw,7rem) 0 3rem; overflow:hidden;
+      border-top:1px solid var(--v2-line); border-bottom:1px solid var(--v2-line); padding:1.7rem 0; }
+    .section--social .social__marquee-track{ display:inline-flex; align-items:center; gap:1.6rem; white-space:nowrap;
+      animation:v2marquee 32s linear infinite; will-change:transform; }
+    .section--social .social__marquee-track span{ font-family:var(--sans); font-weight:700;
+      font-size:clamp(1.6rem,3.6vw,2.7rem); letter-spacing:-.02em; color:var(--v2-ink); }
+    .section--social .social__marquee-track i{ color:var(--grad-c); font-style:normal; font-size:1.2rem; }
+    @keyframes v2marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+    @media(prefers-reduced-motion:reduce){ .section--social .social__marquee-track{ animation:none; } }
+  </style>
+
+  <style id="v2-theme-5">
+    /* ---- Nuestros Pastores: más editorial + cita ---- */
+    .section--pastors{ background:var(--v2-soft) !important; }
+    .section--pastors .pastors__card{ width:min(400px,90vw) !important; }
+    .section--pastors .pastors__card img{ height:auto !important; aspect-ratio:4/5; object-fit:cover; }
+    .pastors__quote{ max-width:960px; margin:clamp(3rem,6vw,4.5rem) auto; text-align:center; border:none; padding:0;
+      font-family:var(--serif); font-weight:500; font-style:italic; letter-spacing:-.01em;
+      font-size:clamp(1.9rem,4.4vw,3.2rem); line-height:1.22; color:var(--v2-ink); }
+    .section--pastors .pastors__text{ max-width:760px; }
+
+    /* ---- Acción de Gracias: momento a pantalla completa ---- */
+    .section--thanks{ background:#0a0a0c !important; color:#fff !important; position:relative; overflow:hidden; }
+    .section--thanks::after{ content:""; position:absolute; inset:0; z-index:0;
+      background:url("assets/img/fotos/accion-gracias-cordero.jpg") center/cover no-repeat; opacity:.4; }
+    .section--thanks::before{ content:""; position:absolute; inset:0; z-index:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.58), rgba(0,0,0,.5)); }
+    .section--thanks .container{ position:relative; z-index:1; }
+    .section--thanks .kicker{ color:rgba(255,255,255,.72) !important; }
+    .section--thanks .display{ color:#fff !important; }
+    .section--thanks .thanks__grid{ display:block !important; max-width:860px; }
+    .section--thanks .thanks__media{ display:none !important; }
+    .section--thanks .thanks__gallery{ display:flex; gap:1.1rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:0; margin:0 0 .9rem; scrollbar-width:none; }
+    .section--thanks .thanks__gallery::-webkit-scrollbar{ display:none; }
+    .section--thanks .thanks__gallery figure{ margin:0; flex:0 0 100%; width:100%; aspect-ratio:3/2; border-radius:16px; background-size:cover; background-position:center; box-shadow:0 18px 40px rgba(0,0,0,.5); scroll-snap-align:center; }
+    .section--thanks .thanks__slider{ position:relative; max-width:660px; margin:0 auto; }
+    .section--thanks .thanks__arrow{ position:absolute; top:calc(50% - .4rem); transform:translateY(-50%); z-index:5; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(14,9,26,.72); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,.45); transition:background .25s, border-color .25s, transform .25s, opacity .25s; }
+    .section--thanks .thanks__arrow:hover{ background:linear-gradient(135deg,#7f9dff,#c26bff); border-color:transparent; transform:translateY(-50%) scale(1.06); }
+    .section--thanks .thanks__arrow svg{ width:22px; height:22px; }
+    .section--thanks .thanks__arrow--prev{ left:8px; }
+    .section--thanks .thanks__arrow--next{ right:8px; }
+    .section--thanks .thanks__arrow[disabled]{ opacity:.28; cursor:default; pointer-events:none; }
+    @media(max-width:600px){ .section--thanks .thanks__arrow{ width:40px; height:40px; } .section--thanks .thanks__arrow svg{ width:19px; height:19px; } }
+    .section--thanks .thanks__hint{ text-align:center; font-size:.8rem; letter-spacing:.06em; color:rgba(255,255,255,.6) !important; margin:0 0 clamp(1.6rem,3.5vw,2.4rem) !important; }
+    .section--thanks .thanks__hint span{ display:inline-block; animation:thanksNudge 1.4s ease-in-out infinite; }
+    @keyframes thanksNudge{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(5px); } }
+    .section--thanks .thanks__hl{ background:linear-gradient(115deg,#ffd27a,#ff9ec6 55%,#b79bff); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:700; }
+    .section--thanks .thanks__lead{ color:#fff !important; font-size:clamp(1.35rem,2.8vw,1.95rem) !important; line-height:1.42 !important; font-weight:500 !important; }
+    .section--thanks .thanks__lead strong{ color:#ffe6b0 !important; font-weight:700; }
+    .section--thanks .thanks__text p{ color:rgba(255,255,255,.86) !important; }
+    .section--thanks .thanks__text p strong{ color:#fff !important; }
+    .section--thanks .v2-readmore{ color:#fff !important; }
+    .section--thanks .thanks__cordero{ text-align:center; max-width:720px; margin:clamp(2.2rem,5vw,3.4rem) auto 0; font-size:clamp(1.5rem,3.4vw,2.4rem); line-height:1.35; font-weight:600; color:#fff; letter-spacing:-.01em; }
+
+    /* ---- Ministerios: números editoriales grandes ---- */
+    .section--ministries .ministries{ counter-reset:min; }
+    .section--ministries .ministry{ counter-increment:min; flex:0 0 min(88vw,360px) !important; padding:2.4rem !important; }
+    .section--ministries .ministry__icon{ display:none !important; }
+    .section--ministries .ministry h3{ font-size:1.5rem !important; letter-spacing:-.01em; }
+    .section--ministries .ministry h3::before{ content:counter(min,decimal-leading-zero); display:block;
+      font-family:var(--serif); font-weight:600; font-size:2.6rem; line-height:1; margin-bottom:.7rem;
+      color:var(--grad-c); }
+  </style>
+
+  <style id="v2-theme-6">
+    /* ---- Horarios: panel contenido con horas protagonistas ---- */
+    .section--schedule .schedule{ max-width:760px !important; margin:0 auto !important; background:#fff;
+      border:1px solid var(--v2-line); border-radius:26px; padding:.5rem 2.6rem;
+      box-shadow:0 26px 70px rgba(0,0,0,.06); }
+    .section--schedule .schedule__item,
+    .section--schedule .schedule__item--feature,
+    .section--schedule .schedule__item--rest{
+      grid-template-columns:150px 1fr !important; gap:1rem 2rem !important; padding:1.7rem 0 !important;
+      border-top:1px solid var(--v2-line) !important; align-items:center !important; transition:padding .3s; }
+    .section--schedule .schedule__item:first-of-type{ border-top:none !important; }
+    .section--schedule .schedule__day{ font-size:1.12rem !important; font-weight:700 !important;
+      color:var(--v2-ink) !important; letter-spacing:-.01em; }
+    .section--schedule .schedule__item--feature .schedule__day{ color:var(--grad-c) !important; }
+    .section--schedule .schedule__activities{ gap:1rem !important; }
+    .section--schedule .schedule__activities li{ display:grid !important; grid-template-columns:1fr auto !important;
+      align-items:baseline !important; gap:2rem !important; }
+    .section--schedule .schedule__name{ font-size:1.12rem !important; font-weight:500 !important; color:var(--v2-ink) !important; }
+    .section--schedule .schedule__time{ font-family:var(--serif) !important; font-size:1.75rem !important;
+      font-weight:600 !important; color:var(--v2-ink) !important; min-width:auto !important; white-space:nowrap; }
+    .section--schedule .schedule__rest{ font-size:1rem !important; color:var(--v2-muted) !important; font-style:italic; }
+    @media(max-width:620px){
+      .section--schedule .schedule{ padding:.4rem 1.4rem; border-radius:20px; }
+      .section--schedule .schedule__item, .section--schedule .schedule__item--feature,
+      .section--schedule .schedule__item--rest{ grid-template-columns:1fr !important; gap:.45rem !important; padding:1.3rem 0 !important; }
+      .section--schedule .schedule__time{ font-size:1.5rem !important; }
+    }
+  </style>
+
+  <style id="v2-agenda-band">
+    .section--agenda .agenda-band{ overflow-x:auto; overflow-y:hidden; border-top:1px solid var(--v2-line); border-bottom:1px solid var(--v2-line); padding:2.2rem 0 1.4rem; margin:.5rem 0 2rem; cursor:grab; scrollbar-width:thin; scrollbar-color:var(--grad-c) transparent; }
+    .section--agenda .agenda-band.dragging{ cursor:grabbing; }
+    .section--agenda .agenda-band.dragging *{ user-select:none; }
+    .section--agenda .agenda-band::-webkit-scrollbar{ height:9px; }
+    .section--agenda .agenda-band::-webkit-scrollbar-track{ background:var(--v2-line); border-radius:100px; }
+    .section--agenda .agenda-band::-webkit-scrollbar-thumb{ background:var(--grad-c); border-radius:100px; }
+    .section--agenda .agenda-band__track{ display:inline-flex; gap:1.2rem; white-space:nowrap; width:max-content; }
+    .section--agenda .agenda-ev{ flex:0 0 auto; display:inline-flex; flex-direction:column; gap:.55rem; width:300px; padding:1.5rem 1.7rem; border:1px solid var(--v2-line); border-radius:20px; background:#fff; white-space:normal; }
+    .section--agenda .agenda-ev__date{ display:flex; align-items:baseline; gap:.45rem; font-weight:700; font-size:1.75rem; letter-spacing:-.02em; color:var(--v2-ink); line-height:1; }
+    .section--agenda .agenda-ev__date em{ font-style:normal; font-size:.82rem; font-weight:700; letter-spacing:.1em; color:var(--grad-c); }
+    .section--agenda .agenda-ev__title{ font-size:1.02rem; font-weight:500; color:var(--v2-ink); line-height:1.32; min-height:2.6em; }
+    .section--agenda .agenda-ev__time{ font-size:.9rem; color:var(--v2-muted); }
+    @keyframes agendaScroll{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @media(prefers-reduced-motion:reduce){ .section--agenda .agenda-band__track{ animation:none; } .section--agenda .agenda-band{ overflow-x:auto; } }
+    .section--agenda .agenda__hint{ text-align:center; margin-top:2.2rem !important; }
+    .section--agenda .agenda__hint a{ display:inline-flex !important; align-items:center; gap:.6rem; padding:.8rem 1.7rem; background:#fff; border:1.5px solid #4285f4; border-radius:100px; color:#3c4043 !important; font-weight:600; box-shadow:0 6px 20px rgba(66,133,244,.16); transition:box-shadow .3s,transform .3s,background .3s; }
+    .section--agenda .agenda__hint a:hover{ transform:translateY(-2px); background:#f4f8ff; box-shadow:0 12px 28px rgba(66,133,244,.28); }
+    .section--agenda .agenda__hint .gcal-logo{ flex:none; }
+  </style>
+
+  <style id="v2-locales2">
+    /* z-index + fondo opaco: evita que la sección siguiente (oscura) se pinte
+       sobre la última tarjeta de Locales (bug de repintado en Safari). */
+    .section--locales{ background:var(--v2-bg); position:relative; z-index:1; isolation:isolate; }
+    .section--locales .locales__grid{ position:relative; z-index:1; }
+    .section--locales .locales2{ max-width:720px; margin:0 auto; }
+    .section--locales .locales2__lead{ font-size:clamp(1.15rem,1.9vw,1.45rem); line-height:1.6; color:var(--v2-ink); margin:0 0 1.5rem; }
+    .section--locales .locales2 p{ color:var(--v2-muted); line-height:1.7; margin:0 0 1.3rem; }
+    .section--locales .locales2 p:last-child{ margin-bottom:0; }
+    .section--locales .locales2 strong{ color:var(--v2-ink); font-weight:600; }
+    .section--locales .locales2__statement{ max-width:960px; margin:clamp(1.25rem,3vw,2rem) auto clamp(2.75rem,6vw,4rem); text-align:center; font-weight:600; font-size:clamp(1.7rem,4vw,3rem); line-height:1.2; letter-spacing:-.02em; color:var(--v2-ink); }
+    .section--locales .locales2__close{ margin-top:clamp(1.75rem,4vw,2.5rem); font-weight:500; color:var(--v2-ink); }
+    .section--locales .locales__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; max-width:960px; margin:0 auto; }
+    @media(max-width:760px){ .section--locales .locales__grid{ grid-template-columns:1fr; } }
+    .section--locales .v2-readmore{ display:flex; justify-content:center; margin:1.6rem auto 0; }
+    .section--locales .locales__grid{ margin-top:clamp(2.25rem,5vw,3.25rem); }
+    /* Tarjetas de local con foto + nombre protagonista */
+    .section--locales .locale{ padding:0 !important; gap:0 !important; align-items:stretch !important; background:#fff !important; border:1px solid var(--v2-line) !important; border-radius:20px !important; overflow:hidden; text-decoration:none; box-shadow:0 12px 34px rgba(20,20,45,.07); transition:transform .38s var(--ease,ease), box-shadow .38s; }
+    .section--locales .locale:hover{ transform:translateY(-6px); box-shadow:0 22px 48px rgba(20,20,45,.16); background:#fff !important; }
+    .section--locales .locale__photo{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:210px; padding:1.1rem 1.15rem; background-size:cover; background-position:center; overflow:hidden; }
+    .section--locales .locale__photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,8,26,.82) 0%, rgba(10,8,26,.28) 48%, rgba(10,8,26,.05) 100%); transition:opacity .38s; }
+    .section--locales .locale__badge{ position:relative; z-index:1; align-self:flex-start; font-size:.68rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#fff; background:linear-gradient(135deg,#7f9dff,#c26bff); padding:.3rem .7rem; border-radius:100px; margin-bottom:auto; }
+    .section--locales .locale__name{ position:relative; z-index:1; color:#fff !important; font-size:clamp(1.5rem,2.7vw,1.95rem) !important; font-weight:700; line-height:1.08; letter-spacing:-.015em; text-shadow:0 2px 18px rgba(0,0,0,.4); }
+    .section--locales .locale__body{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.15rem 1.15rem; }
+    .section--locales .locale__time{ display:inline-flex; align-items:center; gap:.4rem; color:var(--v2-muted) !important; font-size:.9rem; margin:0 !important; }
+    .section--locales .locale__time svg{ width:16px; height:16px; flex:none; opacity:.8; }
+    .section--locales .locale__link{ display:inline-flex; align-items:center; gap:.3rem; margin:0 !important; font-weight:600; font-size:.9rem; color:#6b4bd6 !important; transition:gap .3s; }
+    .section--locales .locale__link svg{ width:15px; height:15px; flex:none; transition:transform .3s; }
+    .section--locales .locale:hover .locale__link svg{ transform:translateX(4px); }
+  </style>
+
+  <!-- Riel lateral de secciones (scroll-spy) + botón flotante de Horarios -->
+  <style id="v2-rail">
+    .rail{ position:fixed; right:.55rem; top:50%; transform:translateY(-50%); z-index:85; display:flex; flex-direction:column; gap:.5rem; align-items:flex-end; }
+    .rail a{ display:flex; align-items:center; gap:.5rem; justify-content:flex-end; text-decoration:none; }
+    .rail__label{ font-size:.72rem; font-weight:600; color:#fff; background:rgba(18,20,44,.82); padding:.28rem .7rem; border-radius:100px; white-space:nowrap; opacity:0; transform:translateX(8px); transition:opacity .3s var(--ease), transform .3s var(--ease); pointer-events:none; }
+    .rail__icon{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; flex:none;
+      background:rgba(16,18,42,.5); border:1px solid rgba(255,255,255,.16);
+      color:rgba(255,255,255,.9); transition:background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease), border-color .35s; }
+    .rail__icon svg{ width:19px; height:19px; }
+    .rail a:hover .rail__icon{ transform:scale(1.08); }
+    .rail a:hover .rail__label{ opacity:1; transform:translateX(0); }
+    .rail a.active .rail__icon{ background:linear-gradient(135deg,#7f9dff,#c26bff); border-color:transparent; color:#fff; box-shadow:0 6px 18px rgba(120,90,220,.45); }
+    .rail a.active .rail__label{ opacity:1; transform:translateX(0); }
+    @media (max-width:900px){
+      .rail{ right:.4rem; gap:.42rem; }
+      .rail__icon{ width:33px; height:33px; }
+      .rail__icon svg{ width:17px; height:17px; }
+    }
+    @media (prefers-reduced-motion:reduce){ .rail__icon,.rail__label{ transition:none; } }
+
+    /* Botón flotante de WhatsApp con los colores de la página (no verde) */
+    .wa-float{ background:linear-gradient(135deg,#7f9dff,#c26bff) !important; box-shadow:0 10px 30px rgba(120,90,220,.5) !important; animation:none !important; }
+
+    /* Pestaña de menú a MEDIA PANTALLA (borde derecho) + fondo — solo en móvil.
+       z-index alto para que nunca quede detrás de la barra ni del contenido. */
+    .rail-tab{ display:none; position:fixed; top:50%; right:0; transform:translateY(-50%); z-index:101;
+      flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer;
+      padding:12px 6px; border-radius:12px 0 0 12px;
+      background:rgba(20,22,48,.92);
+      border:1px solid rgba(255,255,255,.2); border-right:none; box-shadow:-6px 0 20px rgba(0,0,0,.28);
+      transition:background .3s; }
+    .rail-tab span{ display:block; width:16px; height:2px; background:#fff; border-radius:2px;
+      transition:transform .35s var(--ease), opacity .3s; }
+    .rail-tab.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+    .rail-tab.open span:nth-child(2){ opacity:0; }
+    .rail-tab.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+    .rail-backdrop{ display:none; position:fixed; inset:0; z-index:98; background:rgba(4,6,24,0);
+      transition:background .4s var(--ease); pointer-events:none; }
+    .rail-backdrop.open{ background:rgba(4,6,24,.55); pointer-events:auto; }
+
+    /* Móvil: pestaña a media pantalla (cerrado) + cuadrícula bento que sale desde ahí (abierto) */
+    @media (max-width:900px){
+      .nav__toggle{ display:none !important; }
+      .nav__links{ display:none !important; }
+      .rail-tab{ display:flex; }
+      .rail-backdrop{ display:block; }
+
+      .rail{
+        right:14px; left:auto; top:50%; bottom:auto; transform:translateY(-50%) scale(.6);
+        transform-origin:center right; z-index:100;
+        display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch;
+        width:min(80vw,330px); max-width:none; max-height:78vh; overflow-y:auto; padding:12px;
+        background:rgba(9,12,38,.98);
+        border:1px solid rgba(255,255,255,.14); border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.5);
+        opacity:0; pointer-events:none;
+        transition:opacity .35s var(--ease), transform .4s cubic-bezier(.16,1,.3,1);
+      }
+      .rail.open{ opacity:1; pointer-events:auto; transform:translateY(-50%) scale(1); }
+      .rail a{ flex-direction:column-reverse; align-items:flex-start; justify-content:flex-start; gap:9px;
+        padding:13px 12px; border-radius:12px; background:rgba(255,255,255,.06); }
+      .rail a.active{ background:linear-gradient(135deg,#7f9dff,#c26bff); }
+      .rail__label{ opacity:1 !important; transform:none !important; background:none; padding:0;
+        font-size:.9rem; font-weight:500; color:#fff; pointer-events:auto; }
+      .rail__icon{ width:34px; height:34px; background:transparent; border:none; backdrop-filter:none; }
+      .rail a.active .rail__icon{ box-shadow:none; color:#fff; }
+    }
+
+    /* Ajustes de espaciado y tipografía en teléfono (secciones más compactas y parejas) */
+    @media (max-width:640px){
+      .section{ padding: clamp(2rem, 5.5vw, 3rem) 0 !important; }
+      .section__head{ margin-bottom: clamp(1.2rem, 4vw, 1.7rem) !important; }
+      .display{ font-size: clamp(2.05rem, 8.5vw, 2.9rem) !important; line-height:1.08 !important; }
+      .lead{ font-size: clamp(1.05rem, 4.4vw, 1.3rem) !important; }
+      /* pequeño respiro a la derecha para que la pestaña de menú no tape el texto */
+      .container{ padding-right: 1.5rem; }
+    }
+  </style>
+
+  <!-- Horarios: línea de tiempo semanal con íconos y filas de color -->
+  <style id="v2-schedule-tl">
+    .sched-tl{ position:relative; max-width:540px; margin:0 auto; }
+    .sched-tl::before{ content:""; position:absolute; left:18px; top:16px; bottom:16px; width:2.5px; border-radius:3px;
+      background:linear-gradient(#a855f7,#3b82f6,#14b8a6,#f59e0b); opacity:.5; }
+    .sched-n{ position:relative; padding-left:52px; margin-bottom:12px; }
+    .sched-n:last-child{ margin-bottom:0; }
+    .sched-ic{ position:absolute; left:0; top:9px; width:38px; height:38px; border-radius:50%; display:flex;
+      align-items:center; justify-content:center; color:#fff; z-index:1;
+      box-shadow:0 0 0 4px var(--v2-soft), 0 5px 13px rgba(120,90,220,.22); }
+    .sched-ic svg{ width:19px; height:19px; }
+    .sched-ic--hands svg{ width:14px; height:14px; }
+    .sched-ic--hands svg:first-child{ transform:rotate(-17deg); }
+    .sched-ic--hands svg:last-child{ transform:scaleX(-1) rotate(-17deg); margin-left:-4px; }
+    .sched-ic.g-culto svg{ width:21px; height:21px; }
+    .sched-card{ border-radius:14px; padding:12px 15px; }
+    .sched-day{ font-size:14px; font-weight:700; margin-bottom:4px; letter-spacing:.01em; }
+    .sched-a{ display:flex; justify-content:space-between; align-items:baseline; font-size:13.5px; padding:3px 0; }
+    .sched-a .nm{ opacity:.92; }
+    .sched-a .tm{ font-weight:700; font-variant-numeric:tabular-nums; margin-left:1rem; white-space:nowrap; }
+    .sched-rest{ font-size:13px; opacity:.72; font-style:italic; }
+    .g-culto{ background:linear-gradient(135deg,#6f7bff,#a855f7); }
+    .g-coro{ background:linear-gradient(135deg,#ec4899,#c026d3); }
+    .g-est{ background:linear-gradient(135deg,#3b82f6,#06b6d4); }
+    .g-juv{ background:linear-gradient(135deg,#f59e0b,#f97316); }
+    .g-dor{ background:linear-gradient(135deg,#14b8a6,#0ea5e9); }
+    .g-rest{ background:linear-gradient(135deg,#b9bcc9,#9498a8); }
+    @media (max-width:560px){ .sched-n{ padding-left:48px; } .sched-a{ font-size:13px; } }
+  </style>
+  <!-- Ritmo de fondos: alterna blanco <-> lila muy suave (on-brand) para articular cada transición -->
+  <style id="v2-rhythm">
+    /* Secciones con tinte lila suave */
+    .section--pastors, .section--locales, .section--gallery, .section--agenda, .section--contact{ background:#f4f2fb !important; }
+    /* Secciones blancas (rompen el tinte) */
+    .section--welcome, .section--faith, .section--ministries, .section--schedule, .section--social{ background:#ffffff !important; }
+    /* Costura fina superior en las secciones claras: borde nítido en cada paso */
+    .section--pastors, .section--faith, .section--locales, .section--ministries, .section--gallery, .section--schedule, .section--agenda, .section--social, .section--contact{ border-top:1px solid rgba(20,20,45,.055); }
+    /* Costura entre las dos secciones oscuras seguidas (historia -> visión) */
+    .section--vision{ border-top:1px solid rgba(255,255,255,.10); }
+  </style>
+
+  <!-- Tarjetas de pastores: overlay editorial + isotipo + viñeta cinematográfica -->
+  <style id="v2-pastores">
+    .section--pastors .pastors__duo{ display:flex; gap:clamp(1rem,3vw,1.8rem); justify-content:center; flex-wrap:wrap; margin-bottom:clamp(2rem,5vw,3rem); }
+    .section--pastors .pastors__card{ position:relative; width:min(380px,44%) !important; aspect-ratio:1/1; margin:0; padding:0 !important; border:none !important; border-radius:20px !important; overflow:hidden; background:#0e081e !important; box-shadow:0 18px 44px rgba(20,20,45,.22) !important; transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s !important; }
+    .section--pastors .pastors__card:hover{ transform:translateY(-6px) !important; box-shadow:0 28px 58px rgba(20,20,45,.3) !important; }
+    .section--pastors .pastors__card img.pastors__photo{ position:absolute !important; inset:0; width:100% !important; height:100% !important; aspect-ratio:auto !important; object-fit:cover !important; object-position:center 26% !important; transform:scale(1.32); transform-origin:50% 30%; filter:contrast(1.14) saturate(1.12) brightness(.92); transition:transform .6s ease; display:block; }
+    .section--pastors .pastors__card:hover img.pastors__photo{ transform:scale(1.4); }
+    .section--pastors .pastors__grade{ position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse 82% 78% at 50% 42%, transparent 50%, rgba(8,5,22,.5) 100%); }
+    .section--pastors .pastors__iso{ position:absolute !important; top:13px; right:13px; z-index:3; width:40px !important; height:auto !important; aspect-ratio:auto !important; object-fit:contain !important; opacity:.5; }
+    .section--pastors .pastors__cap{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:22px 18px 16px !important; text-align:left !important; background:linear-gradient(to top, rgba(11,6,24,.95) 0%, rgba(11,6,24,.5) 24%, transparent 52%) !important; }
+    .section--pastors .pastors__line{ display:block; width:36px; height:3px; border-radius:3px; background:linear-gradient(135deg,#7f9dff,#c26bff); margin-bottom:10px; }
+    .section--pastors .pastors__role{ display:block; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:#d9c7ff; }
+    .section--pastors .pastors__name{ display:block; font-size:clamp(1.08rem,2.2vw,1.32rem); font-weight:600; line-height:1.15; color:#fff !important; margin-top:4px; }
+    @media(max-width:640px){ .section--pastors .pastors__card{ width:min(360px,86vw) !important; } }
+  </style>
 </head>
 <body>
+
+
+  <!-- Filtro gooey para el indicador líquido del menú -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></defs></svg>
 
   <!-- ============ NAVBAR ============ -->
   <header class="nav" id="nav">
@@ -145,12 +736,13 @@
         <a href="#inicio">Inicio</a>
         <a href="#historia">Historia</a>
         <a href="#vision">Visión</a>
-        <a href="#horarios">Horarios</a>
-        <a href="#agenda">Agenda</a>
+        <a href="#fe">Fe</a>
+        <a href="#locales">Locales</a>
         <a href="#ministerios">Ministerios</a>
         <a href="#galeria">Galería</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#calendario">Calendario</a>
         <a href="#redes">Redes</a>
-        <a href="#fe">Fe</a>
         <a href="#contacto" class="nav__cta">Visítanos</a>
       </nav>
 
@@ -179,13 +771,9 @@
       <div class="hero__actions">
         <a href="#horarios" class="btn btn--primary">Horarios de culto</a>
         <a href="#contacto" class="btn btn--ghost">Cómo llegar</a>
-        <button type="button" class="btn btn--ghost hero__intro" id="introBtn" aria-label="Ver video de introducción">▶ Ver intro</button>
       </div>
     </div>
 
-    <a href="#bienvenida" class="hero__scroll" aria-label="Bajar">
-      <span class="mouse"><span></span></span>
-    </a>
   </section>
 
   <!-- ============ BIENVENIDA ============ -->
@@ -198,6 +786,47 @@
         toda persona que desee acercarse a Dios. Aquí encontrarás un espacio de fe, restauración y
         esperanza, donde creemos que el Señor sigue transformando vidas.
       </p>
+    </div>
+  </section>
+
+  <!-- ============ NUESTROS PASTORES ============ -->
+  <section class="section section--pastors" id="pastores">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Nuestro liderazgo</span>
+        <h2 class="display">Nuestros Pastores</h2>
+      </div>
+      <div class="pastors__duo reveal">
+        <figure class="pastors__card">
+          <img class="pastors__photo" src="assets/img/fotos/pastor-mario.jpg" alt="Pastor Mario Hernán Ortega Olmedo" loading="lazy" />
+          <span class="pastors__grade" aria-hidden="true"></span>
+          <img class="pastors__iso" src="assets/img/isotipo-white.svg" alt="" aria-hidden="true" />
+          <figcaption class="pastors__cap">
+            <span class="pastors__line" aria-hidden="true"></span>
+            <span class="pastors__role">Pastor</span>
+            <span class="pastors__name">Mario Hernán Ortega Olmedo</span>
+          </figcaption>
+        </figure>
+        <figure class="pastors__card">
+          <img class="pastors__photo" src="assets/img/fotos/pastora-irene.jpg" alt="Pastora Irene de la Cruz Muñoz Correa" loading="lazy" />
+          <span class="pastors__grade" aria-hidden="true"></span>
+          <img class="pastors__iso" src="assets/img/isotipo-white.svg" alt="" aria-hidden="true" />
+          <figcaption class="pastors__cap">
+            <span class="pastors__line" aria-hidden="true"></span>
+            <span class="pastors__role">Pastora</span>
+            <span class="pastors__name">Irene de la Cruz Muñoz Correa</span>
+          </figcaption>
+        </figure>
+      </div>
+      <blockquote class="pastors__quote reveal">&laquo;El pastorado es un cargo de servicio, pero el due&ntilde;o de la iglesia es el Se&ntilde;or.&raquo;</blockquote>
+      <div class="pastors__text reveal">
+        <p class="pastors__lead">Nuestros pastores, Mario Ortega Olmedo e Irene Muñoz Correa, han dedicado gran parte de su vida al servicio del Señor y de la Iglesia Metodista Pentecostal de Chile en Pichi Pelluco.</p>
+        <p>Antes de asumir el pastorado de nuestra congregación, sirvieron en distintas áreas de la obra: en la juventud, en el cuerpo de Oficiales, en las Dorcas, en el Estudio Bíblico, en los locales de la iglesia y también en el coro. Esa trayectoria de servicio les permitió conocer de cerca la vida de la congregación, sus necesidades, sus luchas y también la fe sencilla de los hermanos y hermanas que han formado parte de esta iglesia.</p>
+        <p>Durante su ministerio pastoral, han trabajado con constancia en el cuidado espiritual de la congregación, procurando que la Palabra del Señor ocupe siempre el lugar principal. Junto a las Dorcas, los hermanos Oficiales, los Voluntarios, la Juventud y todos quienes componen la iglesia, han impulsado distintas labores para hermosear el templo, adaptar sus espacios a las necesidades actuales y disponer lugares adecuados para la adoración, la enseñanza y el servicio, incluyendo salas para la Escuela Dominical y otros espacios de encuentro.</p>
+        <p>Uno de los sellos de su pastorado ha sido abrir puertas para que los hermanos puedan servir, trabajar y desarrollar sus dones. Bajo su dirección, la iglesia ha procurado conservar su identidad espiritual, sin cerrar el paso a nuevas ideas, herramientas y formas de trabajo que permitan fortalecer la obra del Señor.</p>
+        <p>Su ministerio se ha caracterizado por un pastoreo sencillo, cercano y consciente de la responsabilidad que implica servir a la iglesia. Nuestro pastor Mario ha enseñado muchas veces que el pastorado es un cargo de servicio, pero que el dueño de la iglesia es el Señor. Por eso, toda obra, todo avance y toda bendición pertenecen a Dios, y a Él se le debe siempre la gloria, la honra y el honor.</p>
+        <p>Con gratitud reconocemos en nuestros pastores una vida de entrega, fidelidad y amor por la obra del Señor, confiando en que Dios seguirá guiando a su iglesia conforme a su voluntad.</p>
+      </div>
     </div>
   </section>
 
@@ -218,15 +847,15 @@
       </div>
       <div class="history__text reveal">
         <span class="kicker">Nuestra historia</span>
-        <h2 class="display">De una carbonera<br />a un templo consagrado</h2>
-        <p>
-          La Iglesia Metodista Pentecostal de Chile Pichi Pelluco nace hace más de 50 años en el
+        <h2 class="display">De una carbonera<br />a un <span class="grad-text">templo consagrado</span></h2>
+        <p class="history__lead">
+          La Iglesia Metodista Pentecostal de Chile Pichi Pelluco nace hace <strong>más de 50 años</strong> en el
           corazón de hermanos que, guiados por la fe y liderados por quien fuera nuestro pastor
           <strong>Orlando Rodríguez</strong>, junto a la pastora <strong>Otilia Ortega</strong>, soñaron con
           tener un lugar donde reunirse para alabar y bendecir el nombre de Dios.
         </p>
         <p>
-          En sus primeros años, la congregación se reunió en una carbonera y en casas particulares.
+          En sus primeros años, la congregación se reunió en una <strong>carbonera</strong> y en casas particulares.
           Eran tiempos sencillos, marcados por la pobreza, el esfuerzo y la profunda convicción de
           que Dios estaba con su pueblo.
         </p>
@@ -248,137 +877,105 @@
   <section class="section section--vision" id="vision">
     <div class="vision__bg" aria-hidden="true"></div>
     <div class="container reveal">
-      <span class="kicker kicker--light">Nuestra visión</span>
-      <h2 class="display display--light">Un hospital para el alma</h2>
-      <div class="vision__grid">
-        <p class="vision__lead">
-          Somos una iglesia cálida, abierta a toda persona que llegue con un corazón dispuesto para
-          buscar, alabar y adorar a Dios. Creemos que la iglesia debe ser un lugar de refugio,
-          restauración y esperanza; un hospital para el alma en medio del cansancio, las cargas y el
-          ajetreo diario.
-        </p>
-        <p class="vision__body">
-          En Pichi Pelluco, nadie necesita aparentar para acercarse a Dios. Recibimos a cada persona
-          con amor, sin importar su condición, historia o vestimenta, confiando en que el Señor sigue
-          transformando vidas por medio de su presencia, su Palabra y el poder del Espíritu Santo.
-        </p>
-      </div>
-
-      <figure class="pastor reveal">
-        <blockquote>
-          Nuestra consigna es simple y profunda:<br />
-          <span class="grad-text">Libertad y Adoración.</span>
-        </blockquote>
-        <figcaption>
-          <span class="pastor__name">Pastor Mario Hernán Ortega Olmedo</span>
-          <span class="pastor__name">Pastora Irene de la Cruz Muñoz Correa</span>
-          <span class="pastor__role">Pastores de la congregación</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ NUESTROS PASTORES ============ -->
-  <section class="section section--pastors" id="pastores">
-    <div class="container">
-      <div class="section__head reveal">
-        <span class="kicker">Nuestro liderazgo</span>
-        <h2 class="display">Nuestros Pastores</h2>
-      </div>
-      <div class="pastors__duo reveal">
-        <figure class="pastors__card">
-          <img src="assets/img/fotos/pastor-mario.jpg" alt="Pastor Mario Hernán Ortega Olmedo" loading="lazy" />
-          <figcaption>Pastor Mario Hernán Ortega Olmedo</figcaption>
-        </figure>
-        <figure class="pastors__card">
-          <img src="assets/img/fotos/pastora-irene.jpg" alt="Pastora Irene de la Cruz Muñoz Correa" loading="lazy" />
-          <figcaption>Pastora Irene de la Cruz Muñoz Correa</figcaption>
-        </figure>
-      </div>
-      <div class="pastors__text reveal">
-        <p class="pastors__lead">Nuestros pastores, Mario Ortega Olmedo e Irene Muñoz Correa, han dedicado gran parte de su vida al servicio del Señor y de la Iglesia Metodista Pentecostal de Chile en Pichi Pelluco.</p>
-        <p>Antes de asumir el pastorado de nuestra congregación, sirvieron en distintas áreas de la obra: en la juventud, en el cuerpo de Oficiales, en las Dorcas, en el Estudio Bíblico, en los locales de la iglesia y también en el coro. Esa trayectoria de servicio les permitió conocer de cerca la vida de la congregación, sus necesidades, sus luchas y también la fe sencilla de los hermanos y hermanas que han formado parte de esta iglesia.</p>
-        <p>Durante su ministerio pastoral, han trabajado con constancia en el cuidado espiritual de la congregación, procurando que la Palabra del Señor ocupe siempre el lugar principal. Junto a las Dorcas, los hermanos Oficiales, los Voluntarios, la Juventud y todos quienes componen la iglesia, han impulsado distintas labores para hermosear el templo, adaptar sus espacios a las necesidades actuales y disponer lugares adecuados para la adoración, la enseñanza y el servicio, incluyendo salas para la Escuela Dominical y otros espacios de encuentro.</p>
-        <p>Uno de los sellos de su pastorado ha sido abrir puertas para que los hermanos puedan servir, trabajar y desarrollar sus dones. Bajo su dirección, la iglesia ha procurado conservar su identidad espiritual, sin cerrar el paso a nuevas ideas, herramientas y formas de trabajo que permitan fortalecer la obra del Señor.</p>
-        <p>Su ministerio se ha caracterizado por un pastoreo sencillo, cercano y consciente de la responsabilidad que implica servir a la iglesia. Nuestro pastor Mario ha enseñado muchas veces que el pastorado es un cargo de servicio, pero que el dueño de la iglesia es el Señor. Por eso, toda obra, todo avance y toda bendición pertenecen a Dios, y a Él se le debe siempre la gloria, la honra y el honor.</p>
-        <p>Con gratitud reconocemos en nuestros pastores una vida de entrega, fidelidad y amor por la obra del Señor, confiando en que Dios seguirá guiando a su iglesia conforme a su voluntad.</p>
+      <div class="vision__layout">
+        <div class="vision__text">
+          <span class="vision__kicker">Nuestra Visión</span>
+          <h2 class="display display--light">Un <span class="grad-text">hospital para el alma</span></h2>
+          <p class="vision__lead">
+            Somos una iglesia cálida, abierta a toda persona que llegue con un corazón dispuesto para
+            buscar, alabar y adorar a Dios. Creemos que la iglesia debe ser un lugar de
+            <strong>refugio, restauración y esperanza</strong> en medio del cansancio, las cargas y el
+            ajetreo diario.
+          </p>
+          <p class="vision__body">
+            En Pichi Pelluco, nadie necesita aparentar para acercarse a Dios. Recibimos a cada persona
+            con amor, sin importar su condición, historia o vestimenta, confiando en que el Señor sigue
+            transformando vidas por medio de su presencia, su Palabra y el poder del Espíritu Santo.
+          </p>
+          <p class="vision__consigna">
+            Nuestra consigna es simple y profunda:<br />
+            <span class="grad-text">Libertad y Adoración.</span>
+          </p>
+        </div>
+        <div class="vision__figure">
+          <div class="vision__slider js-slider">
+            <button type="button" class="vision__arrow vision__arrow--prev js-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="vision__gallery js-track">
+              <figure style="background-image:url('assets/img/fotos/vision-1.jpg')"></figure>
+              <figure style="background-image:url('assets/img/fotos/vision-2.jpg')"></figure>
+              <figure style="background-image:url('assets/img/fotos/vision-3.jpg')"></figure>
+              <figure style="background-image:url('assets/img/fotos/vision-4.jpg')"></figure>
+            </div>
+            <button type="button" class="vision__arrow vision__arrow--next js-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ HORARIOS ============ -->
-  <section class="section section--schedule" id="horarios">
+
+  <!-- ============ EN QUÉ CREEMOS ============ -->
+  <section class="section section--faith" id="fe">
     <div class="container">
       <div class="section__head reveal">
-        <span class="kicker">Te esperamos</span>
-        <h2 class="display">Horarios de la semana</h2>
-        <p class="lead lead--center">Reuniones de adoración, estudio y comunión durante toda la semana.</p>
+        <span class="kicker kicker--light">Nuestra fe</span>
+        <h2 class="display display--light">En qué creemos</h2>
+        <img src="assets/img/fotos/impch-emblema.png" alt="" class="faith__emblem" />
       </div>
 
-      <div class="schedule reveal">
-        <div class="schedule__item schedule__item--rest">
-          <span class="schedule__day">Lunes</span>
-          <span class="schedule__rest">Sin reuniones</span>
-        </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Martes</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Ensayo de coro</span><span class="schedule__time">20:00</span></li>
-          </ul>
-        </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Miércoles</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Clase de Dorcas</span><span class="schedule__time">15:00</span></li>
-            <li><span class="schedule__name">Estudio Bíblico</span><span class="schedule__time">20:00</span></li>
-          </ul>
-        </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Jueves</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Culto General</span><span class="schedule__time">19:30</span></li>
-          </ul>
-        </div>
-        <div class="schedule__item">
-          <span class="schedule__day">Viernes</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Juventud Mixta y Voluntarios</span><span class="schedule__time">20:00</span></li>
-          </ul>
-        </div>
-        <div class="schedule__item schedule__item--rest">
-          <span class="schedule__day">Sábado</span>
-          <span class="schedule__rest">Actividades especiales programadas según calendario</span>
-        </div>
-        <div class="schedule__item schedule__item--feature">
-          <span class="schedule__day">Domingo</span>
-          <ul class="schedule__activities">
-            <li><span class="schedule__name">Escuela Dominical</span><span class="schedule__time">10:30</span></li>
-            <li><span class="schedule__name">Ensayo de coro</span><span class="schedule__time">14:30</span></li>
-            <li><span class="schedule__name">Culto General</span><span class="schedule__time">17:00</span></li>
-          </ul>
-        </div>
-      </div>
+      <ol class="beliefs reveal">
+        <li><span class="beliefs__num">01</span><p>Creemos que la <strong>Biblia</strong> es la Palabra de Dios, inspirada por el Espíritu Santo, y la única autoridad para guiar nuestra fe y conducta.</p></li>
+        <li><span class="beliefs__num">02</span><p>Creemos en un solo <strong>Dios verdadero</strong>, eterno y todopoderoso, manifestado en Padre, Hijo y Espíritu Santo.</p></li>
+        <li><span class="beliefs__num">03</span><p>Creemos que <strong>Jesucristo</strong> es el Hijo de Dios, quien murió por nuestros pecados y resucitó para darnos vida eterna.</p></li>
+        <li><span class="beliefs__num">04</span><p>Creemos en la obra del <strong>Espíritu Santo</strong>, quien guía, fortalece y transforma la vida del creyente.</p></li>
+        <li><span class="beliefs__num">05</span><p>Creemos que la <strong>salvación</strong> es por gracia, mediante la fe en Jesucristo.</p></li>
+        <li><span class="beliefs__num">06</span><p>Creemos en una vida de <strong>santidad</strong>, obediencia y compromiso con Dios.</p></li>
+        <li><span class="beliefs__num">07</span><p>Creemos en el <strong>bautismo</strong> como expresión de fe.</p></li>
+        <li><span class="beliefs__num">08</span><p>Creemos que la <strong>iglesia</strong> es el cuerpo de Cristo, llamada a predicar el evangelio y servir.</p></li>
+        <li><span class="beliefs__num">09</span><p>Creemos en la <strong>segunda venida</strong> de Jesucristo.</p></li>
+      </ol>
+    </div>
+  </section>
 
-      <!-- Locales -->
-      <div class="locales reveal">
-        <h3 class="locales__title">Locales de la Iglesia</h3>
-        <div class="locales__grid">
-          <a class="locale" href="https://maps.app.goo.gl/oPs1dnFQN2wPgZKV9" target="_blank" rel="noopener">
-            <span class="locale__name">Valle el Cardonal</span>
-            <span class="locale__time">Domingo · 14:00 hrs</span>
-            <span class="locale__link">Ver en mapa →</span>
-          </a>
-          <a class="locale" href="https://maps.app.goo.gl/AnN27YgJneWQMJf26" target="_blank" rel="noopener">
-            <span class="locale__name">Río Chico</span>
-            <span class="locale__time">Domingo · 13:30 hrs</span>
-            <span class="locale__link">Ver en mapa →</span>
-          </a>
-          <a class="locale" href="https://maps.app.goo.gl/AsJEU52K4tZYRBnM8" target="_blank" rel="noopener">
-            <span class="locale__name">Piedra Azul</span>
-            <span class="locale__time">Domingo · 11:00 hrs</span>
-            <span class="locale__link">Ver en mapa →</span>
-          </a>
-        </div>
+
+  <!-- ============ LOCALES ============ -->
+  <section class="section section--locales" id="locales">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Nuestra obra</span>
+        <h2 class="display">Locales de la Iglesia</h2>
+      </div>
+      <p class="locales2__statement reveal">Cada esfuerzo tiene un propósito mayor: <span class="grad-text">extender la obra de Dios más allá de nuestras paredes</span>.</p>
+      <div class="locales2 reveal">
+        <p class="locales2__lead">Los locales, también conocidos como <strong>anexos</strong>, son pequeños templos ubicados en sectores rurales o en lugares más distantes de nuestra iglesia en Pichi Pelluco. Su propósito principal es llevar el mensaje del Evangelio a personas y familias que no siempre se encuentran dentro de la vida cotidiana de la población, acercando la Palabra del Señor a nuevos hogares y comunidades.</p>
+        <p>Actualmente, nuestra iglesia cuenta con los locales de Piedra Azul, Río Chico y Valle el Cardonal, espacios donde hermanos y hermanas se reúnen para adorar al Señor, compartir su Palabra y fortalecer la fe en comunidad. Cada uno de estos lugares representa una extensión viva de la obra, sostenida con amor, esfuerzo y compromiso.</p>
+        <p>A lo largo de los años, nuestro pastor Mario, junto a los encargados de cada local y la congregación, ha trabajado arduamente en el desarrollo espiritual y material de estos espacios, procurando que cada lugar cuente con mejores condiciones para recibir a quienes buscan acercarse a Dios.</p>
+        <p>Durante el año 2026, nuestra iglesia vivió una bendición muy especial: el local de <strong>Chamiza</strong> dio un paso significativo en su desarrollo y fue reconocido como iglesia. Este acontecimiento no representa solamente un cambio organizacional, sino el fruto de años de oración, servicio, perseverancia y trabajo compartido por la congregación de Pichi Pelluco.</p>
+        <p>La actual Iglesia de Chamiza nace como testimonio de que la obra del Señor crece cuando su pueblo trabaja unido, con fe y amor. Hoy cuenta con autonomía pastoral y con un espacio dispuesto para seguir recibiendo a nuevas familias, anunciando el Evangelio y abriendo sus puertas para que más almas conozcan a Jesucristo.</p>
+        <p class="locales2__close">Este hito nos llena de gratitud: nos recuerda que la obra crece cuando alcanzamos nuevos sectores y sembramos la Palabra donde el Señor abre camino.</p>
+      </div>
+      <div class="locales__grid">
+        <a class="locale" href="https://maps.app.goo.gl/oPs1dnFQN2wPgZKV9" target="_blank" rel="noopener">
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/locale-valle-cardonal.jpg')"><span class="locale__name">Valle el Cardonal</span></span>
+          <span class="locale__body">
+            <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 14:00 hrs</span>
+            <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
+        <a class="locale" href="https://maps.app.goo.gl/AnN27YgJneWQMJf26" target="_blank" rel="noopener">
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/locale-rio-chico.jpg')"><span class="locale__name">Río Chico</span></span>
+          <span class="locale__body">
+            <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 13:30 hrs</span>
+            <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
+        <a class="locale" href="https://maps.app.goo.gl/AsJEU52K4tZYRBnM8" target="_blank" rel="noopener">
+          <span class="locale__photo" style="background-image:url('assets/img/fotos/locale-piedra-azul.jpg')"><span class="locale__name">Piedra Azul</span></span>
+          <span class="locale__body">
+            <span class="locale__time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Domingo · 11:00 hrs</span>
+            <span class="locale__link">Ver en mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -391,39 +988,32 @@
         <h2 class="display">Acción de Gracias</h2>
       </div>
       <div class="thanks__grid reveal">
-        <figure class="thanks__media">
-          <img src="assets/img/fotos/accion-gracias-cordero.jpg" alt="Ofrenda del cordero en la Acción de Gracias" loading="lazy" />
-          <figcaption>La última ofrenda: el cordero, símbolo del sacrificio de Cristo.</figcaption>
-        </figure>
+        <div class="thanks__slider js-slider">
+          <button type="button" class="thanks__arrow thanks__arrow--prev js-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div class="thanks__gallery js-track">
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-1.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-2.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-3.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-4.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-5.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-6.jpg')"></figure>
+            <figure style="background-image:url('assets/img/fotos/accion-gracias-7.jpg')"></figure>
+          </div>
+          <button type="button" class="thanks__arrow thanks__arrow--next js-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="thanks__hint" aria-hidden="true">Desliza o usa las flechas <span>→</span></p>
         <div class="thanks__text">
-          <p class="thanks__lead">La Acción de Gracias es una de las actividades más significativas de nuestra iglesia. Cada año, la congregación se une en torno a este tiempo especial, que tiene un profundo sentido espiritual y también una dimensión material importante para el sostenimiento de la obra del Señor.</p>
+          <p class="thanks__lead">La <span class="thanks__hl">Acción de Gracias</span> es una de las actividades más significativas de nuestra iglesia. Cada año, la congregación se une en torno a este tiempo especial, que tiene un <strong>profundo sentido espiritual</strong> y también una dimensión material importante para el sostenimiento de la obra del Señor.</p>
           <p>Durante este periodo se realizan cultos, encuentros, visitas, charlas y distintas actividades que buscan fortalecer la fe, la comunión y el compromiso de los hermanos y hermanas con Dios y con su iglesia. Es un tiempo para recordar con gratitud lo que el Señor ha hecho, renovar nuestras fuerzas espirituales y disponer el corazón para servir con amor.</p>
           <p>La Acción de Gracias también se caracteriza por el esfuerzo y trabajo de toda la congregación. Con dedicación, organización y alegría, los hermanos colaboran para reunir recursos que permiten sostener, cuidar y proyectar la obra que Dios nos ha encomendado.</p>
           <p>Uno de los momentos más especiales de esta celebración es la puesta en escena inspirada en el pueblo de Israel, donde los hermanos representan con vestimentas y ofrendas simbólicas una expresión de gratitud delante del Señor. Junto a los sobres de ofrenda, se presentan también ofrendas representativas que dan un sentido espiritual y visual a este acto de entrega.</p>
           <p>Cada año, la última ofrenda corresponde al cordero, símbolo que nos recuerda el sacrificio, la entrega y el amor de Jesucristo por la humanidad. De esta manera, la Acción de Gracias no solo mira al esfuerzo de la iglesia, sino principalmente a Cristo, quien es el centro de nuestra fe y la razón de toda gratitud.</p>
         </div>
       </div>
+      <p class="thanks__cordero reveal">La última ofrenda es <span class="thanks__hl">el cordero</span><br>símbolo del sacrificio y el amor de Jesucristo.</p>
     </div>
   </section>
 
-  <!-- ============ AGENDA (Google Calendar) ============ -->
-  <section class="section section--agenda" id="agenda">
-    <div class="container">
-      <div class="section__head reveal">
-        <span class="kicker">Agéndate</span>
-        <h2 class="display">Agenda de actividades</h2>
-        <p class="lead lead--center">Actividades especiales y eventos de la congregación. Se actualiza automáticamente con nuestro calendario.</p>
-      </div>
-      <div class="agenda reveal">
-        <div class="agenda__frame">
-          <iframe src="https://calendar.google.com/calendar/embed?src=bd473b9e98a5dad65c9dbfc7660cb589d1afc3a9ed22591588a7532968f1a790%40group.calendar.google.com&ctz=America%2FSantiago&mode=AGENDA&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&showNav=1&showDate=1&bgcolor=%23FFFFFF&color=%23622367&hl=es" title="Agenda de actividades — IMPCh Pichi Pelluco" loading="lazy"></iframe>
-        </div>
-        <p class="agenda__hint">
-          <a href="https://calendar.google.com/calendar/u/0?cid=YmQ0NzNiOWU5OGE1ZGFkNjVjOWRiZmM3NjYwY2I1ODlkMWFmYzNhOWVkMjI1OTE1ODhhNzUzMjk2OGYxYTc5MEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">Añadir a mi Google Calendar →</a>
-        </p>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ MINISTERIOS ============ -->
   <section class="section section--ministries" id="ministerios">
@@ -547,7 +1137,7 @@
     <div class="container">
       <div class="section__head reveal">
         <span class="kicker">Nuestra comunidad</span>
-        <h2 class="display">Vida de nuestra iglesia</h2>
+        <h2 class="display">Vida en nuestra iglesia</h2>
         <p class="lead lead--center">Momentos de adoración, comunión y servicio que dan testimonio de la obra de Dios en Pichi Pelluco.</p>
       </div>
 
@@ -569,11 +1159,11 @@
           <span class="album-card__label">Escuela Dominical</span>
         </button>
         <button class="album-card" type="button" data-album="estudio-palabra">
-          <img src="assets/img/fotos/estudio-palabra-1.jpg" alt="" loading="lazy" />
+          <img src="assets/img/fotos/estudio-palabra-2.jpg" alt="" loading="lazy" />
           <span class="album-card__label">Estudio de la Palabra</span>
         </button>
         <button class="album-card" type="button" data-album="juventud-mixta">
-          <img src="assets/img/fotos/juventud-mixta-1.jpg" alt="" loading="lazy" />
+          <img src="assets/img/fotos/juventud-mixta-3.jpg" alt="" loading="lazy" />
           <span class="album-card__label">Juventud Mixta</span>
         </button>
         <button class="album-card album-card--wide" type="button" data-album="iglesia-historia">
@@ -606,30 +1196,316 @@
     <button class="album-lightbox__nav album-lightbox__next" id="albumNext" aria-label="Siguiente">&#8250;</button>
   </div>
 
+  <!-- ============ HORARIOS ============ -->
+  <section class="section section--schedule" id="horarios">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Te esperamos</span>
+        <h2 class="display">Horarios de la semana</h2>
+        <p class="lead lead--center">Reuniones de adoración, estudio y comunión durante toda la semana.</p>
+      </div>
+
+      <div class="sched-tl reveal">
+
+        <div class="sched-n">
+          <span class="sched-ic g-rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span>
+          <div class="sched-card" style="background:#f2f1f5;color:#7a7b8c;">
+            <div class="sched-day">Lunes</div>
+            <div class="sched-rest">Sin actividad</div>
+          </div>
+        </div>
+
+        <div class="sched-n">
+          <span class="sched-ic g-coro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M9 17v-13h10v13"/><path d="M9 8h10"/></svg></span>
+          <div class="sched-card" style="background:#fdeef6;color:#98336a;">
+            <div class="sched-day">Martes</div>
+            <div class="sched-a"><span class="nm">Ensayo de coro</span><span class="tm">20:00</span></div>
+          </div>
+        </div>
+
+        <div class="sched-n">
+          <span class="sched-ic g-est"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></svg></span>
+          <div class="sched-card" style="background:#eaf1ff;color:#274690;">
+            <div class="sched-day">Miércoles</div>
+            <div class="sched-a"><span class="nm">Clase de Dorcas</span><span class="tm">15:00</span></div>
+            <div class="sched-a"><span class="nm">Estudio Bíblico</span><span class="tm">20:00</span></div>
+          </div>
+        </div>
+
+        <div class="sched-n">
+          <span class="sched-ic g-culto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 v3.2"/><path d="M10.5 3.5 h3"/><path d="M4.5 11 L12 5.6 L19.5 11"/><path d="M6.4 11 V20"/><path d="M17.6 11 V20"/><path d="M4 20 H20"/><path d="M10.2 20 V15.4 a1.8 1.8 0 0 1 3.6 0 V20"/></svg>
+          </span>
+          <div class="sched-card" style="background:#f1eefe;color:#5b2a9e;">
+            <div class="sched-day">Jueves</div>
+            <div class="sched-a"><span class="nm">Culto General</span><span class="tm">19:30</span></div>
+          </div>
+        </div>
+
+        <div class="sched-n">
+          <span class="sched-ic g-juv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></span>
+          <div class="sched-card" style="background:#fff3e6;color:#9a5312;">
+            <div class="sched-day">Viernes</div>
+            <div class="sched-a"><span class="nm">Juventud Mixta y Voluntarios</span><span class="tm">20:00</span></div>
+          </div>
+        </div>
+
+        <div class="sched-n">
+          <span class="sched-ic g-dor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg></span>
+          <div class="sched-card" style="background:#e6f7f2;color:#0f6e56;">
+            <div class="sched-day">Sábado</div>
+            <div class="sched-rest">Actividades especiales según calendario</div>
+          </div>
+        </div>
+
+        <div class="sched-n">
+          <span class="sched-ic g-culto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2 v3.2"/><path d="M10.5 3.5 h3"/><path d="M4.5 11 L12 5.6 L19.5 11"/><path d="M6.4 11 V20"/><path d="M17.6 11 V20"/><path d="M4 20 H20"/><path d="M10.2 20 V15.4 a1.8 1.8 0 0 1 3.6 0 V20"/></svg>
+          </span>
+          <div class="sched-card" style="background:#f1eefe;color:#5b2a9e;">
+            <div class="sched-day">Domingo</div>
+            <div class="sched-a"><span class="nm">Escuela Dominical</span><span class="tm">10:30</span></div>
+            <div class="sched-a"><span class="nm">Ensayo de coro</span><span class="tm">14:30</span></div>
+            <div class="sched-a"><span class="nm">Culto General</span><span class="tm">17:00</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDARIO (Google Calendar) ============ -->
+  <section class="section section--agenda" id="calendario">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Nuestro calendario</span>
+        <h2 class="display">Calendario de actividades</h2>
+        <p class="lead lead--center">Nuestras próximas actividades y eventos de la congregación.</p>
+      </div>
+      <div class="agenda reveal">
+        <div class="agenda-band">
+          <div class="agenda-band__track">
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">4<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jumep</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>JUL</em></span>
+            <span class="agenda-ev__title">Inicio Campaña Acción de Gracia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">16<em>JUL</em></span>
+            <span class="agenda-ev__title">Coro Instrumental visita Purranque La Palmera</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">18<em>JUL</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Valle el Cardonal</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Dorcas · Nueva Braunau</span>
+            <span class="agenda-ev__time">14:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita El Mirador</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">1<em>AGO</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita 7mo de Línea</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">8<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Voluntarios</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">15<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Coros · Sector 31</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">22<em>AGO</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Piedra Azul</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">23<em>AGO</em></span>
+            <span class="agenda-ev__title">Miembros Probando y en Plena Comunión</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>SEP</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jóvenes · Río Chico</span>
+            <span class="agenda-ev__time">16:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">6<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias por la Patria · Sector 31</span>
+            <span class="agenda-ev__time">11:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">12<em>SEP</em></span>
+            <span class="agenda-ev__title">Cuarta Sesión de Pastores · Pichi Pelluco</span>
+            <span class="agenda-ev__time">14:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>SEP</em></span>
+            <span class="agenda-ev__title">Media Vigilia · Estudio Bíblico</span>
+            <span class="agenda-ev__time">19:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Expo Biblia · Fecha Sector</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Río Chico</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">27<em>SEP</em></span>
+            <span class="agenda-ev__title">Culto Especial · Cierre Mes de la Biblia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">4<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jumep</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>JUL</em></span>
+            <span class="agenda-ev__title">Inicio Campaña Acción de Gracia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">16<em>JUL</em></span>
+            <span class="agenda-ev__title">Coro Instrumental visita Purranque La Palmera</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">18<em>JUL</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Valle el Cardonal</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Confraternidad de Dorcas · Nueva Braunau</span>
+            <span class="agenda-ev__time">14:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>JUL</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita El Mirador</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">1<em>AGO</em></span>
+            <span class="agenda-ev__title">Juventud Mixta visita 7mo de Línea</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">8<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Voluntarios</span>
+            <span class="agenda-ev__time">18:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">15<em>AGO</em></span>
+            <span class="agenda-ev__title">Encuentro de Coros · Sector 31</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">22<em>AGO</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Piedra Azul</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">23<em>AGO</em></span>
+            <span class="agenda-ev__title">Miembros Probando y en Plena Comunión</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">5<em>SEP</em></span>
+            <span class="agenda-ev__title">Confraternidad de Jóvenes · Río Chico</span>
+            <span class="agenda-ev__time">16:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">6<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias por la Patria · Sector 31</span>
+            <span class="agenda-ev__time">11:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">12<em>SEP</em></span>
+            <span class="agenda-ev__title">Cuarta Sesión de Pastores · Pichi Pelluco</span>
+            <span class="agenda-ev__time">14:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">25<em>SEP</em></span>
+            <span class="agenda-ev__title">Media Vigilia · Estudio Bíblico</span>
+            <span class="agenda-ev__time">19:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Expo Biblia · Fecha Sector</span>
+            <span class="agenda-ev__time">15:00 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">26<em>SEP</em></span>
+            <span class="agenda-ev__title">Acción de Gracias · Río Chico</span>
+            <span class="agenda-ev__time">18:30 hrs</span>
+          </div>
+          <div class="agenda-ev">
+            <span class="agenda-ev__date">27<em>SEP</em></span>
+            <span class="agenda-ev__title">Culto Especial · Cierre Mes de la Biblia</span>
+            <span class="agenda-ev__time">17:00 hrs</span>
+          </div>
+          </div>
+        </div>
+        <p class="agenda__hint">
+          <a href="https://calendar.google.com/calendar/u/0?cid=YmQ0NzNiOWU5OGE1ZGFkNjVjOWRiZmM3NjYwY2I1ODlkMWFmYzNhOWVkMjI1OTE1ODhhNzUzMjk2OGYxYTc5MEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener"><svg class="gcal-logo" viewBox="0 0 200 200" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M152.6 47.4H47.4v105.2h105.2z"/><path fill="#ea4335" d="M152.6 200l47.4-47.4h-47.4z"/><path fill="#fbbc04" d="M200 47.4h-47.4v105.2H200z"/><path fill="#34a853" d="M152.6 152.6H47.4V200h105.2z"/><path fill="#188038" d="M0 152.6v33c0 8 6.4 14.4 14.4 14.4h33v-47.4z"/><path fill="#1967d2" d="M200 47.4v-33c0-8-6.4-14.4-14.4-14.4h-33v47.4z"/><path fill="#4285f4" d="M47.4 47.4V0H14.4C6.4 0 0 6.4 0 14.4v33z"/><path fill="#4285f4" d="M78.9 130.4c-3.9-2.6-6.6-6.5-8.1-11.5l9.1-3.8c.8 3.2 2.3 5.7 4.3 7.4 2 1.8 4.5 2.6 7.4 2.6 2.9 0 5.5-.9 7.6-2.7 2.1-1.8 3.2-4.1 3.2-6.8 0-2.8-1.1-5.2-3.4-7-2.2-1.8-5.1-2.7-8.4-2.7h-5.3v-9h4.7c2.9 0 5.4-.8 7.4-2.4 2-1.6 3-3.7 3-6.5 0-2.4-.9-4.4-2.7-5.8-1.8-1.4-4-2.2-6.8-2.2-2.7 0-4.8.7-6.4 2.1-1.6 1.4-2.7 3.2-3.5 5.2l-9-3.8c1.2-3.3 3.3-6.2 6.5-8.7 3.1-2.5 7.2-3.7 12-3.7 3.6 0 6.8.7 9.7 2.1 2.8 1.4 5.1 3.3 6.7 5.8 1.6 2.4 2.4 5.2 2.4 8.2 0 3.1-.7 5.7-2.2 7.9-1.5 2.1-3.4 3.8-5.5 5v.5c2.9 1.2 5.2 3 7.1 5.5 1.8 2.5 2.8 5.5 2.8 9 0 3.5-.9 6.6-2.7 9.4-1.8 2.7-4.3 4.9-7.5 6.5-3.2 1.6-6.8 2.4-10.7 2.4-4.5 0-8.7-1.3-12.6-3.9z"/><path fill="#4285f4" d="M125.8 91.9l-10 7.2-5-7.6 17.9-12.9h6.9v60.8h-9.8z"/></svg>Añadir a Google Calendar</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ REDES SOCIALES ============ -->
   <section class="section section--social" id="redes">
     <div class="container">
-      <div class="section__head reveal">
-        <span class="kicker">Conéctate con nosotros</span>
-        <h2 class="display">Redes Sociales</h2>
-        <p class="lead lead--center">Las redes sociales han sido una herramienta importante para compartir la vida de nuestra iglesia y acercar nuestras actividades a la congregación y a la comunidad.</p>
+      <div class="section__head reveal" style="text-align:left;max-width:none;">
+        <span class="kicker">Conéctate</span>
+        <h2 class="display">La iglesia también<br />vive en pantalla</h2>
       </div>
 
-      <div class="social__intro reveal">
-        <p>A través de <strong>Facebook</strong> e <strong>Instagram</strong> hemos podido difundir cultos especiales, encuentros, visitas, actividades congregacionales y distintos momentos que forman parte de nuestra vida como iglesia. Estos espacios nos permiten mantener informada a la hermandad y también compartir con otros lo que el Señor nos permite vivir.</p>
-        <p>De manera especial, <strong>YouTube</strong> ha sido una herramienta de bendición para compartir actividades, alabanzas, reflexiones y mensajes de la Palabra de Dios. Durante la época de pandemia, cuando reunirnos presencialmente se volvió más difícil, hermanos de la congregación pusieron sus dones y conocimientos al servicio del Señor, permitiendo que el mensaje siguiera llegando a los hogares.</p>
-        <p>Hoy seguimos valorando estos medios como una forma de comunicar, acompañar y evangelizar, entendiendo que también a través de ellos podemos compartir la fe, fortalecer la comunión y anunciar el mensaje de Jesucristo.</p>
+      <div class="social__editorial reveal">
+        <p class="social__statement">Las redes han sido una <span class="grad-text">herramienta de bendición</span> para compartir la vida de nuestra iglesia y llevar la Palabra a cada hogar.</p>
+        <div class="social__cols">
+          <p>Las redes sociales han sido una herramienta importante para compartir la vida de nuestra iglesia y acercar nuestras actividades a la congregación y a la comunidad.</p>
+          <p>A través de <strong>Facebook</strong> e <strong>Instagram</strong> hemos podido difundir cultos especiales, encuentros, visitas, actividades congregacionales y distintos momentos que forman parte de nuestra vida como iglesia. Estos espacios nos permiten mantener informada a la hermandad y también compartir con otros lo que el Señor nos permite vivir.</p>
+          <p>De manera especial, <strong>YouTube</strong> ha sido una herramienta de bendición para compartir actividades, alabanzas, reflexiones y mensajes de la Palabra de Dios. Durante la época de pandemia, cuando reunirnos presencialmente se volvió más difícil, hermanos de la congregación pusieron sus dones y conocimientos al servicio del Señor, permitiendo que el mensaje siguiera llegando a los hogares.</p>
+          <p>Hoy seguimos valorando estos medios como una forma de comunicar, acompañar y evangelizar, entendiendo que también a través de ellos podemos compartir la fe, fortalecer la comunión y anunciar el mensaje de Jesucristo.</p>
+        </div>
+        <div class="social__platforms">
+          <a class="social__pill social__pill--fb" href="https://www.facebook.com/IMPPICHIPELLUCO/" target="_blank" rel="noopener"><svg class="social__pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0h-21.35C.595 0 0 .595 0 1.325v21.351C0 23.406.595 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24h-1.918c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.324-.594 1.324-1.324V1.325C24 .595 23.405 0 22.675 0z"/></svg><span>Facebook</span><span class="social__pill-arrow">&#8599;</span></a>
+          <a class="social__pill social__pill--ig" href="https://www.instagram.com/pichipellucoimp" target="_blank" rel="noopener"><svg class="social__pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span><span class="social__pill-arrow">&#8599;</span></a>
+          <a class="social__pill social__pill--yt" href="https://www.youtube.com/channel/UCFGY7mkzu0IeaRmjsbnQtlA" target="_blank" rel="noopener"><svg class="social__pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span><span class="social__pill-arrow">&#8599;</span></a>
+        </div>
       </div>
 
-      <div class="social__cta reveal">
-        <a href="https://www.facebook.com/IMPPICHIPELLUCO/" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.instagram.com/pichipellucoimp" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/channel/UCFGY7mkzu0IeaRmjsbnQtlA" target="_blank" rel="noopener">YouTube</a>
+      <div class="social__marquee reveal" aria-hidden="true">
+        <div class="social__marquee-track">
+          <span>Predicaciones</span><i>&#10022;</i><span>Alabanzas</span><i>&#10022;</i><span>Cultos</span><i>&#10022;</i><span>Reflexiones</span><i>&#10022;</i><span>Coro</span><i>&#10022;</i><span>Juventud</span><i>&#10022;</i><span>Escuela Dominical</span><i>&#10022;</i><span>Predicaciones</span><i>&#10022;</i><span>Alabanzas</span><i>&#10022;</i><span>Cultos</span><i>&#10022;</i><span>Reflexiones</span><i>&#10022;</i><span>Coro</span><i>&#10022;</i><span>Juventud</span><i>&#10022;</i><span>Escuela Dominical</span><i>&#10022;</i>
+        </div>
       </div>
 
       <div class="media-row reveal">
-        <h3 class="media-row__title">Predicaciones en pandemia</h3>
-        <p class="media-row__sub">Reflexiones compartidas durante la pandemia. Toca una para verla.</p>
+        <h3 class="media-row__title">Predicaciones</h3>
+        <p class="media-row__sub">Reflexiones y mensajes de la Palabra. Toca una para verla.</p>
         <div class="media-scroll">
         <button class="media-card" type="button" data-yt="fuLMO2Tk5Kg" aria-label="Reproducir: NEHUSTÁN">
           <span class="media-card__thumb">
@@ -768,7 +1644,7 @@
       </div>
 
       <div class="media-row reveal">
-        <h3 class="media-row__title">Música creada en pandemia</h3>
+        <h3 class="media-row__title">Música</h3>
         <p class="media-row__sub">Alabanzas grabadas por la congregación. Toca una para escucharla.</p>
         <div class="media-scroll">
         <button class="media-card" type="button" data-yt="cnWxXDDkZnM" aria-label="Reproducir: LA BENDICIÓN (THE BLESSING)">
@@ -824,28 +1700,6 @@
     </div>
   </section>
 
-  <!-- ============ EN QUÉ CREEMOS ============ -->
-  <section class="section section--faith" id="fe">
-    <div class="container">
-      <div class="section__head reveal">
-        <span class="kicker kicker--light">Nuestra fe</span>
-        <h2 class="display display--light">En qué creemos</h2>
-        <img src="assets/img/fotos/impch-emblema.png" alt="" class="faith__emblem" />
-      </div>
-
-      <ol class="beliefs reveal">
-        <li><span class="beliefs__num">01</span><p>Creemos que la <strong>Biblia</strong> es la Palabra de Dios, inspirada por el Espíritu Santo, y la única autoridad para guiar nuestra fe y conducta.</p></li>
-        <li><span class="beliefs__num">02</span><p>Creemos en un solo <strong>Dios verdadero</strong>, eterno y todopoderoso, manifestado en Padre, Hijo y Espíritu Santo.</p></li>
-        <li><span class="beliefs__num">03</span><p>Creemos que <strong>Jesucristo</strong> es el Hijo de Dios, quien murió por nuestros pecados y resucitó para darnos vida eterna.</p></li>
-        <li><span class="beliefs__num">04</span><p>Creemos en la obra del <strong>Espíritu Santo</strong>, quien guía, fortalece y transforma la vida del creyente.</p></li>
-        <li><span class="beliefs__num">05</span><p>Creemos que la <strong>salvación</strong> es por gracia, mediante la fe en Jesucristo.</p></li>
-        <li><span class="beliefs__num">06</span><p>Creemos en una vida de <strong>santidad</strong>, obediencia y compromiso con Dios.</p></li>
-        <li><span class="beliefs__num">07</span><p>Creemos en el <strong>bautismo</strong> como expresión de fe.</p></li>
-        <li><span class="beliefs__num">08</span><p>Creemos que la <strong>iglesia</strong> es el cuerpo de Cristo, llamada a predicar el evangelio y servir.</p></li>
-        <li><span class="beliefs__num">09</span><p>Creemos en la <strong>segunda venida</strong> de Jesucristo.</p></li>
-      </ol>
-    </div>
-  </section>
 
   <!-- ============ CONTACTO ============ -->
   <section class="section section--contact" id="contacto">
@@ -871,9 +1725,10 @@
         </ul>
 
         <div class="contact__socials">
-          <a href="https://www.instagram.com/pichipellucoimp" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
-          <a href="https://www.facebook.com/IMPPICHIPELLUCO/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
-          <a href="https://www.youtube.com/channel/UCFGY7mkzu0IeaRmjsbnQtlA" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+          <a href="https://www.instagram.com/pichipellucoimp" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></a>
+          <a href="https://www.facebook.com/IMPPICHIPELLUCO/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.675 0h-21.35C.595 0 0 .595 0 1.325v21.351C0 23.406.595 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24h-1.918c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.324-.594 1.324-1.324V1.325C24 .595 23.405 0 22.675 0z"/></svg><span>Facebook</span></a>
+          <a href="https://www.youtube.com/channel/UCFGY7mkzu0IeaRmjsbnQtlA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+          <a href="https://wa.me/56935744584" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.1 5.8-12.9 12.9-12.9S28.9 8.9 28.9 16 23.1 28.8 16 28.8zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.8.2.2 2.6 4 6.3 5.5.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg><span>WhatsApp</span></a>
         </div>
 
         <a href="https://maps.app.goo.gl/MxDHdJg9xn44tDDR7" target="_blank" rel="noopener" class="btn btn--primary">Abrir en Google Maps</a>
@@ -884,89 +1739,4 @@
           title="Ubicación Iglesia Pichi Pelluco"
           src="https://maps.google.com/maps?q=Pichi%20Pelluco%20Puerto%20Montt%20R%C3%ADo%20Techado&t=&z=15&ie=UTF8&iwloc=&output=embed"
           loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <img src="assets/img/logo-white.svg" alt="IMPCH Pichi Pelluco" class="footer__logo" />
-      <p class="footer__verse">“Una cosa he demandado a Jehová, ésta buscaré: que esté yo en la casa de Jehová todos los días de mi vida.” — Salmo 27:4</p>
-      <div class="footer__affiliation">
-        <img src="assets/img/fotos/impch-emblema.png" alt="Emblema Iglesia Metodista Pentecostal de Chile" class="footer__emblem" />
-        <span>Iglesia Metodista Pentecostal de Chile · 1909</span>
-      </div>
-      <p class="footer__copy">© <span id="year"></span> Iglesia Metodista Pentecostal de Chile · Pichi Pelluco, Puerto Montt. Hecho con fe para la gloria de Dios.</p>
-    </div>
-  </footer>
-
-  <a href="https://wa.me/56935744584" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.4 2 7.7L.5 31.5l8-2.1c2.2 1.2 4.8 1.9 7.5 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.1 5.8-12.9 12.9-12.9S28.9 8.9 28.9 16 23.1 28.8 16 28.8zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.8.2.2 2.6 4 6.3 5.5.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
-  </a>
-
-  <script src="assets/js/script.js"></script>
-  <script>
-    (function(){
-      var modal=document.getElementById('videoModal');
-      if(!modal) return;
-      var frame=document.getElementById('videoModalFrame');
-      var closeBtn=document.getElementById('videoModalClose');
-      function openVid(id){
-        frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Video de YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-        modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
-      }
-      function closeVid(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); frame.innerHTML=''; document.body.style.overflow=''; }
-      document.querySelectorAll('.media-card').forEach(function(c){ c.addEventListener('click',function(){ openVid(c.getAttribute('data-yt')); }); });
-      closeBtn.addEventListener('click',closeVid);
-      modal.addEventListener('click',function(e){ if(e.target===modal) closeVid(); });
-      document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeVid(); });
-    })();
-  </script>
-  <script>
-    (function(){
-      var A = {
-        "comunion-servicio":[{s:"assets/img/fotos/comunion-servicio-1.jpg",c:"Comunión y Servicio"},{s:"assets/img/fotos/comunion-servicio-2.jpg",c:"Comunión y Servicio"},{s:"assets/img/fotos/comunion-servicio-3.jpg",c:"Comunión y Servicio"},{s:"assets/img/fotos/comunion-servicio-4.jpg",c:"Comunión y Servicio"},{s:"assets/img/fotos/comunion-servicio-5.jpg",c:"Comunión y Servicio"}],
-        "culto-general":[{s:"assets/img/fotos/culto-general-1.jpg",c:"Culto General"},{s:"assets/img/fotos/culto-general-2.jpg",c:"Culto General"},{s:"assets/img/fotos/culto-general-3.jpg",c:"Culto General"},{s:"assets/img/fotos/culto-general-4.jpg",c:"Culto General"}],
-        "coro-instrumental":[{s:"assets/img/fotos/coro-instrumental-1.jpg",c:"Coro Instrumental"},{s:"assets/img/fotos/coro-instrumental-2.jpg",c:"Coro Instrumental"},{s:"assets/img/fotos/coro-instrumental-3.jpg",c:"Coro Instrumental"}],
-        "escuela-dominical":[{s:"assets/img/fotos/escuela-dominical-1.jpg",c:"Escuela Dominical"},{s:"assets/img/fotos/escuela-dominical-2.jpg",c:"Escuela Dominical"},{s:"assets/img/fotos/escuela-dominical-3.jpg",c:"Escuela Dominical"},{s:"assets/img/fotos/escuela-dominical-4.jpg",c:"Escuela Dominical"}],
-        "estudio-palabra":[{s:"assets/img/fotos/estudio-palabra-1.jpg",c:"Estudio de la Palabra"},{s:"assets/img/fotos/estudio-palabra-2.jpg",c:"Estudio de la Palabra"},{s:"assets/img/fotos/estudio-palabra-3.jpg",c:"Estudio de la Palabra"},{s:"assets/img/fotos/estudio-palabra-4.jpg",c:"Estudio de la Palabra"}],
-        "juventud-mixta":[{s:"assets/img/fotos/juventud-mixta-1.jpg",c:"Juventud Mixta"},{s:"assets/img/fotos/juventud-mixta-2.jpg",c:"Juventud Mixta"},{s:"assets/img/fotos/juventud-mixta-3.jpg",c:"Juventud Mixta"}],
-        "iglesia-historia":[{s:"assets/img/fotos/iglesia-historia-1.jpg",c:"Iglesia con Historia"},{s:"assets/img/fotos/iglesia-historia-2.jpg",c:"Iglesia con Historia"},{s:"assets/img/fotos/iglesia-historia-3.jpg",c:"Iglesia con Historia"},{s:"assets/img/fotos/iglesia-historia-4.jpg",c:"Iglesia con Historia"},{s:"assets/img/fotos/iglesia-historia-5.jpg",c:"Iglesia con Historia"},{s:"assets/img/fotos/iglesia-historia-6.jpg",c:"Iglesia con Historia"}]
-      };
-      var lb=document.getElementById('albumLightbox'); if(!lb) return;
-      var img=document.getElementById('albumImg'), cap=document.getElementById('albumCap');
-      var cur=[], idx=0;
-      function show(){ var it=cur[idx]; img.src=it.s; img.alt=it.c; cap.textContent=it.c+"  ("+(idx+1)+"/"+cur.length+")"; }
-      function open(id){ cur=A[id]||[]; if(!cur.length) return; idx=0; show(); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
-      function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); img.src=''; document.body.style.overflow=''; }
-      function nav(d){ if(!cur.length) return; idx=(idx+d+cur.length)%cur.length; show(); }
-      document.querySelectorAll('.album-card').forEach(function(c){ c.addEventListener('click',function(){ open(c.getAttribute('data-album')); }); });
-      document.getElementById('albumClose').addEventListener('click',close);
-      document.getElementById('albumPrev').addEventListener('click',function(){nav(-1);});
-      document.getElementById('albumNext').addEventListener('click',function(){nav(1);});
-      lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
-      document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open'))return; if(e.key==='Escape')close(); else if(e.key==='ArrowLeft')nav(-1); else if(e.key==='ArrowRight')nav(1); });
-    })();
-  </script>
-  <!-- Modal de intro (video local) -->
-  <div class="video-modal" id="introModal" aria-hidden="true">
-    <button class="video-modal__close" id="introClose" aria-label="Cerrar">&times;</button>
-    <div class="video-modal__frame"><video id="introVideo" src="assets/img/fotos/intro.mp4" controls playsinline preload="none"></video></div>
-  </div>
-  <script>
-    (function(){
-      var modal=document.getElementById('introModal'); if(!modal) return;
-      var vid=document.getElementById('introVideo'), btn=document.getElementById('introBtn'), close=document.getElementById('introClose');
-      function open(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; try{vid.currentTime=0;}catch(e){} vid.play().catch(function(){}); }
-      function closeM(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); vid.pause(); document.body.style.overflow=''; }
-      if(btn) btn.addEventListener('click',open);
-      close.addEventListener('click',closeM);
-      modal.addEventListener('click',function(e){ if(e.target===modal) closeM(); });
-      document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) closeM(); });
-    })();
-  </script>
-</body>
-</html>
+          referrerpolicy="no-referrer-
