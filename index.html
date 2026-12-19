@@ -1264,9 +1264,9 @@
           </span>
           <div class="sched-card" style="background:#f1eefe;color:#5b2a9e;">
             <div class="sched-day">Domingo</div>
-            <div class="sched-a"><span class="nm">Escuela Dominical</span><span class="tm">10:30</span></div>
-            <div class="sched-a"><span class="nm">Ensayo de coro</span><span class="tm">14:30</span></div>
-            <div class="sched-a"><span class="nm">Culto General</span><span class="tm">17:00</span></div>
+            <!-- HORARIO DE VERANO (desde 20-dic-2026). En marzo, al volver las clases, restaurar:
+                 Escuela Dominical 10:30 · Ensayo de coro 14:30 · Culto General 17:00 -->
+            <div class="sched-a"><span class="nm">Culto General</span><span class="tm">10:30</span></div>
           </div>
         </div>
 
@@ -2052,6 +2052,8 @@
     /* Aviso temporal: se muestra una vez por visita; se cierra con el botón, la X, Esc o tocando fuera */
     (function(){
       var ov = document.getElementById('avisoVerano'); if(!ov) return;
+      /* Vigencia: un mes. Se muestra hasta el 19-ene-2027 inclusive; después deja de aparecer solo. */
+      if(new Date() >= new Date(2027, 0, 20)) return;
       var KEY = 'avisoVerano2026Visto';
       var visto = false; try{ visto = sessionStorage.getItem(KEY) === '1'; }catch(e){}
       if(visto) return;
