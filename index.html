@@ -2001,5 +2001,81 @@
       document.querySelectorAll('.js-slider').forEach(init);
     })();
   </script>
+
+  <!-- ============ AVISO TEMPORAL: horario de verano (inicio) ============
+       Bloque independiente. Para retirar el aviso, borrar desde esta línea
+       hasta "AVISO TEMPORAL (fin)". No depende de nada más de la página. -->
+  <style>
+    .aviso-ov{ position:fixed; inset:0; z-index:5000; display:flex; align-items:center; justify-content:center;
+      padding:1.4rem; background:rgba(6,10,46,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+      opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s ease; }
+    .aviso-ov.is-open{ opacity:1; visibility:visible; }
+    .aviso-card{ position:relative; width:min(480px,100%); max-height:88vh; overflow-y:auto; background:#fff; border-radius:22px;
+      padding:2.4rem 2rem 2rem; text-align:center; font-family:var(--sans); box-shadow:0 30px 80px rgba(6,10,46,.35);
+      transform:translateY(14px) scale(.98); transition:transform .4s cubic-bezier(.22,1,.36,1); }
+    .aviso-ov.is-open .aviso-card{ transform:none; }
+    .aviso-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:6px; border-radius:22px 22px 0 0;
+      background:linear-gradient(120deg,#51b9ff 0%,#9952ff 50%,#c315ff 100%); }
+    .aviso-x{ position:absolute; top:.7rem; right:.9rem; width:40px; height:40px; background:none; border:none;
+      font-size:1.9rem; line-height:1; color:#6e6e73; cursor:pointer; border-radius:50%; }
+    .aviso-x:hover{ color:#111114; background:#f5f5f7; }
+    .aviso-ic{ display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:16px;
+      margin-bottom:1rem; color:#fff; background:linear-gradient(120deg,#51b9ff 0%,#9952ff 50%,#c315ff 100%);
+      box-shadow:0 10px 24px rgba(98,35,103,.28); }
+    .aviso-ic svg{ width:28px; height:28px; }
+    .aviso-kicker{ display:block; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#9952ff; margin-bottom:.35rem; }
+    .aviso-title{ font-family:var(--sans); font-size:1.55rem; font-weight:800; letter-spacing:-.02em; line-height:1.2; color:#000f5f; margin:0 0 .9rem; }
+    .aviso-text{ font-size:1rem; line-height:1.6; color:#4a4d63; margin:0 0 1.1rem; }
+    .aviso-hora{ display:inline-block; font-size:2.1rem; font-weight:800; letter-spacing:-.02em; line-height:1; color:#000f5f; margin:0 0 .3rem; }
+    .aviso-hora small{ font-size:1rem; font-weight:700; }
+    .aviso-nota{ display:block; font-size:.86rem; color:#6e6e73; margin-bottom:1.5rem; }
+    .aviso-btn{ display:inline-block; border:none; cursor:pointer; font:700 .95rem/1 var(--sans); color:#fff; padding:.95rem 2.2rem;
+      border-radius:100px; background:#000f5f; transition:transform .25s ease, box-shadow .25s ease; }
+    .aviso-btn:hover{ transform:translateY(-1px); box-shadow:0 10px 24px rgba(0,15,95,.28); }
+    .aviso-btn:focus-visible, .aviso-x:focus-visible{ outline:3px solid #9952ff; outline-offset:3px; }
+    @media (max-width:480px){ .aviso-card{ padding:2.2rem 1.3rem 1.6rem; } .aviso-title{ font-size:1.35rem; } }
+    @media (prefers-reduced-motion: reduce){ .aviso-ov, .aviso-card{ transition:none; } }
+  </style>
+  <div class="aviso-ov" id="avisoVerano" role="dialog" aria-modal="true" aria-labelledby="avisoVeranoTitulo" aria-hidden="true">
+    <div class="aviso-card">
+      <button class="aviso-x" type="button" data-aviso-cerrar aria-label="Cerrar aviso">&times;</button>
+      <span class="aviso-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.93 19.07l1.41-1.41"/><path d="M17.66 6.34l1.41-1.41"/></svg></span>
+      <span class="aviso-kicker">Aviso</span>
+      <h2 class="aviso-title" id="avisoVeranoTitulo">Horario de verano</h2>
+      <p class="aviso-text">Estimados/as hermanos/as y visitantes: les comunicamos que desde este <strong>domingo 20 de diciembre</strong>, conforme a nuestra costumbre, el culto del día domingo comenzará a las</p>
+      <span class="aviso-hora">10:30 <small>hrs.</small></span>
+      <span class="aviso-nota">(horario de verano)</span>
+      <button class="aviso-btn" type="button" data-aviso-cerrar>Entendido</button>
+    </div>
+  </div>
+  <script>
+    /* Aviso temporal: se muestra una vez por visita; se cierra con el botón, la X, Esc o tocando fuera */
+    (function(){
+      var ov = document.getElementById('avisoVerano'); if(!ov) return;
+      var KEY = 'avisoVerano2026Visto';
+      var visto = false; try{ visto = sessionStorage.getItem(KEY) === '1'; }catch(e){}
+      if(visto) return;
+      var antes = null;
+      function cerrar(){
+        ov.classList.remove('is-open'); ov.setAttribute('aria-hidden','true');
+        try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+        document.removeEventListener('keydown', tecla);
+        if(antes && antes.focus){ try{ antes.focus(); }catch(e){} }
+      }
+      function tecla(e){ if(e.key === 'Escape') cerrar(); }
+      function abrir(){
+        antes = document.activeElement;
+        ov.classList.add('is-open'); ov.setAttribute('aria-hidden','false');
+        document.addEventListener('keydown', tecla);
+        var b = ov.querySelector('.aviso-btn');
+        if(b){ setTimeout(function(){ try{ b.focus({ preventScroll:true }); }catch(e){} }, 80); }
+      }
+      ov.addEventListener('click', function(e){
+        if(e.target === ov || (e.target.closest && e.target.closest('[data-aviso-cerrar]'))) cerrar();
+      });
+      setTimeout(abrir, 900);
+    })();
+  </script>
+  <!-- ============ AVISO TEMPORAL (fin) ============ -->
 </body>
 </html>
